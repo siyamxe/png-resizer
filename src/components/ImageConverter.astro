@@ -7,10 +7,13 @@
  * needed global styles are carried here (the converter page does not load
  * Compressor). Labels are English-only for v1 (no i18n keys exist for it).
  */
-const formatButtons = [
-  { fmt: 'image/png', label: 'PNG' },
+const formatOptions = [
   { fmt: 'image/jpeg', label: 'JPG' },
+  { fmt: 'image/png', label: 'PNG' },
   { fmt: 'image/webp', label: 'WebP' },
+  { fmt: 'image/avif', label: 'AVIF' },
+  { fmt: 'image/bmp', label: 'BMP' },
+  { fmt: 'image/x-icon', label: 'ICO — favicon' },
 ];
 ---
 
@@ -40,12 +43,12 @@ const formatButtons = [
   <!-- Settings -->
   <div class="border-t border-gray-100 dark:border-gray-800 px-4 sm:px-8 py-7 grid gap-8 md:grid-cols-2">
     <div>
-      <span class="block text-sm font-semibold mb-2.5">Convert to</span>
-      <div class="seg" id="cv-formatSeg" role="group" aria-label="Target format">
-        {formatButtons.map((b) => (
-          <button type="button" data-fmt={b.fmt} class={b.fmt === 'image/png' ? 'active' : undefined}>{b.label}</button>
+      <label for="cv-formatSel" class="block text-sm font-semibold mb-2.5">Convert to</label>
+      <select id="cv-formatSel" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.92rem] font-medium" aria-label="Target format">
+        {formatOptions.map((o) => (
+          <option value={o.fmt} selected={o.fmt === 'image/jpeg'}>{o.label}</option>
         ))}
-      </div>
+      </select>
     </div>
     <div>
       <div class="flex justify-between items-baseline mb-2.5">
@@ -145,10 +148,11 @@ const formatButtons = [
     var $ = function (id) { return document.getElementById(id); };
     var dropzone = $("cv-dropzone"), fileInput = $("cv-fileInput"), fileList = $("cv-fileList"),
         results = $("cv-results"), qualityInput = $("cv-quality"), qualityVal = $("cv-qualityVal"),
-        formatSeg = $("cv-formatSeg"),
+        formatSel = $("cv-formatSel"),
         toast = $("cv-toast"), dragVeil = $("cv-dragVeil");
 
-    var settings = { format: "image/png", quality: 90 };
+    var settings = { format: "image/jpeg", quality: 90 };
+    var avifWarned = false;
     var items = [];
     var uid = 0;
     var reprocessTimer = null;
@@ -164,8 +168,8 @@ const formatButtons = [
       "image/jpeg": "Applies to JPG output. 90 is near-original; 75–80 is the web sweet spot.",
       "image/webp": "Applies to WebP output. 75–90 keeps detail at a fraction of the size."
     };
-    var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
-    var LABEL = { "image/jpeg": "JPG", "image/png": "PNG", "image/webp": "WebP", "image/gif": "GIF", "image/svg+xml": "SVG", "image/avif": "AVIF", "image/bmp": "BMP" };
+    var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/bmp": "bmp", "image/x-icon": "ico" };
+    var LABEL = { "image/jpeg": "JPG", "image/png": "PNG", "image/webp": "WebP", "image/gif": "GIF", "image/svg+xml": "SVG", "image/avif": "AVIF", "image/bmp": "BMP", "image/x-icon": "ICO" };
 
     function formatLabel(type, name) {
       if (LABEL[type]) return LABEL[type];
@@ -271,6 +275,52 @@ const formatButtons = [
       });
     }
 
+    function canvasToBmpBlob(canvas) {
+      var w = canvas.width, h = canvas.height;
+      var data = canvas.getContext("2d").getImageData(0, 0, w, h).data;
+      var rowSize = Math.floor((24 * w + 31) / 32) * 4;
+      var pixelSize = rowSize * h;
+      var buf = new ArrayBuffer(54 + pixelSize);
+      var v = new DataView(buf);
+      v.setUint8(0, 0x42); v.setUint8(1, 0x4D);
+      v.setUint32(2, 54 + pixelSize, true);
+      v.setUint32(10, 54, true);
+      v.setUint32(14, 40, true);
+      v.setInt32(18, w, true);
+      v.setInt32(22, -h, true);
+      v.setUint16(26, 1, true);
+      v.setUint16(28, 24, true);
+      v.setUint32(34, pixelSize, true);
+      for (var y = 0; y < h; y++) {
+        var rowStart = 54 + y * rowSize;
+        for (var x = 0; x < w; x++) {
+          var i = (y * w + x) * 4, o = rowStart + x * 3;
+          v.setUint8(o, data[i + 2]);
+          v.setUint8(o + 1, data[i + 1]);
+          v.setUint8(o + 2, data[i]);
+        }
+      }
+      return new Blob([buf], { type: "image/bmp" });
+    }
+
+    function pngBlobToIcoBlob(pngBlob, w, h) {
+      return pngBlob.arrayBuffer().then(function (pngBuf) {
+        var buf = new ArrayBuffer(22 + pngBuf.byteLength);
+        var v = new DataView(buf);
+        v.setUint16(0, 0, true);
+        v.setUint16(2, 1, true);
+        v.setUint16(4, 1, true);
+        v.setUint8(6, w >= 256 ? 0 : w);
+        v.setUint8(7, h >= 256 ? 0 : h);
+        v.setUint16(10, 1, true);
+        v.setUint16(12, 32, true);
+        v.setUint32(14, pngBuf.byteLength, true);
+        v.setUint32(18, 22, true);
+        new Uint8Array(buf, 22).set(new Uint8Array(pngBuf));
+        return new Blob([buf], { type: "image/x-icon" });
+      });
+    }
+
     function convertImage(item, img) {
       return new Promise(function (resolve) {
         var outType = settings.format;
@@ -278,32 +328,58 @@ const formatButtons = [
         var canvas = document.createElement("canvas");
         canvas.width = w; canvas.height = h;
         var ctx = canvas.getContext("2d");
-        if (outType === "image/jpeg") {
+        if (outType === "image/jpeg" || outType === "image/bmp") {
           ctx.fillStyle = "#ffffff";
           ctx.fillRect(0, 0, w, h);
         }
         ctx.drawImage(img, 0, 0, w, h);
 
+        function finish(b, type) {
+          if (!b) { item.status = "error"; item.error = "Conversion failed."; resolve(); return; }
+          if (item.outURL && item.outURL !== item.origURL) URL.revokeObjectURL(item.outURL);
+          item.outBlob = b;
+          item.outURL = URL.createObjectURL(b);
+          item.outSize = b.size;
+          item.outType = type;
+          item.outName = baseName(item.name) + "." + (EXT[type] || "jpg");
+          item.keptOriginal = false;
+          item.note = "";
+          item.status = "done";
+          resolve();
+        }
+
+        if (outType === "image/bmp") {
+          finish(canvasToBmpBlob(canvas), "image/bmp");
+          return;
+        }
+        if (outType === "image/x-icon") {
+          var iw = w, ih = h;
+          if (Math.max(w, h) > 256) {
+            var s = 256 / Math.max(w, h);
+            iw = Math.max(1, Math.round(w * s));
+            ih = Math.max(1, Math.round(h * s));
+          }
+          var ic = document.createElement("canvas");
+          ic.width = iw; ic.height = ih;
+          ic.getContext("2d").drawImage(canvas, 0, 0, iw, ih);
+          ic.toBlob(function (pb) {
+            if (!pb) { finish(null, "image/x-icon"); return; }
+            pngBlobToIcoBlob(pb, iw, ih).then(function (ib) { finish(ib, "image/x-icon"); });
+          }, "image/png");
+          return;
+        }
+
         canvas.toBlob(function (blob) {
-          if (!blob && outType !== "image/jpeg") {
+          if (!blob) {
             canvas.toBlob(function (b2) { finish(b2, "image/jpeg"); }, "image/jpeg", settings.quality / 100);
             return;
           }
-          finish(blob, outType);
-
-          function finish(b, type) {
-            if (!b) { item.status = "error"; item.error = "Conversion failed."; resolve(); return; }
-            if (item.outURL && item.outURL !== item.origURL) URL.revokeObjectURL(item.outURL);
-            item.outBlob = b;
-            item.outURL = URL.createObjectURL(b);
-            item.outSize = b.size;
-            item.outType = type;
-            item.outName = baseName(item.name) + "." + (EXT[type] || "jpg");
-            item.keptOriginal = false;
-            item.note = "";
-            item.status = "done";
-            resolve();
+          if (outType === "image/avif" && blob.type !== "image/avif") {
+            if (!avifWarned) { avifWarned = true; showToast("AVIF isn't supported in this browser — saved as PNG instead."); }
+            finish(blob, blob.type || "image/png");
+            return;
           }
+          finish(blob, outType);
         }, outType, settings.quality / 100);
       });
     }
@@ -448,14 +524,11 @@ const formatButtons = [
     }
 
     function updateFormatUI() {
-      qualityInput.disabled = settings.format === "image/png";
+      qualityInput.disabled = settings.format === "image/png" || settings.format === "image/bmp" || settings.format === "image/x-icon";
     }
 
-    formatSeg.addEventListener("click", function (e) {
-      var btn = e.target.closest("button");
-      if (!btn) return;
-      settings.format = btn.getAttribute("data-fmt");
-      formatSeg.querySelectorAll("button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+    formatSel.addEventListener("change", function () {
+      settings.format = formatSel.value;
       updateFormatUI();
       scheduleReprocess();
     });
