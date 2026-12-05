@@ -53,7 +53,7 @@ const formatButtons = [
     </div>
     <div>
       <span class="block text-sm font-semibold mb-2.5">Scale</span>
-      <div class="flex gap-1.5 flex-wrap" id="rz-scaleRow">
+      <div class="flex gap-1.5 flex-nowrap" id="rz-scaleRow">
         <button type="button" class="preset" data-scale="25">25%</button>
         <button type="button" class="preset" data-scale="50">50%</button>
         <button type="button" class="preset" data-scale="75">75%</button>
@@ -96,7 +96,7 @@ const formatButtons = [
   #rz-dropzone.dragging { border-color: #111827; background: #f3f4f6; }
   .dark #rz-dropzone.dragging { border-color: #f9fafb; background: rgba(249, 250, 251, 0.08); }
 
-  .preset { border: 1px solid #e5e7eb; background: transparent; color: #6b7280; border-radius: 999px; padding: 5px 13px; font-size: 0.8rem; font-weight: 500; min-height: 2rem; cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
+  .preset { border: 1px solid #e5e7eb; background: transparent; color: #6b7280; border-radius: 999px; padding: 5px 10px; font-size: 0.78rem; font-weight: 500; min-height: 2rem; cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s, background-color .15s; }
   .preset:hover { color: #111827; border-color: #d1d5db; }
   .preset.active { background: #111827; color: #fff; border-color: #111827; }
   .dark .preset { border-color: #374151; color: #9ca3af; }
