@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
+import Benefits from '../../components/Benefits.astro';
 import ImageConverter from '../../components/ImageConverter.astro';
 ---
 
@@ -15,11 +16,13 @@ import ImageConverter from '../../components/ImageConverter.astro';
 
     <ImageConverter />
 
+    <Benefits />
+
     <HowTo title="How to Convert an Image?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Choose the <strong>target format</strong> — JPG, PNG, WebP, PDF, DOCX and more.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
 
     <!-- SEO content -->
-    <section class="mt-14 space-y-4">
-      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+    <section class="mt-16 space-y-10 max-w-3xl">
+      <div class="py-2">
         <h2 class="font-semibold text-xl mb-3">When to use each format</h2>
         <ul class="text-gray-600 dark:text-gray-300 leading-relaxed space-y-2">
           <li><strong>PNG</strong> — graphics, screenshots and logos: lossless, with transparency.</li>
@@ -27,11 +30,11 @@ import ImageConverter from '../../components/ImageConverter.astro';
           <li><strong>WebP</strong> — the web: typically 25–35% smaller than JPG, transparency included.</li>
         </ul>
       </div>
-      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <div class="py-2">
         <h2 class="font-semibold text-xl mb-3">Transparency and JPG</h2>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed">JPG has no alpha channel. Convert a transparent PNG or WebP to JPG and the see-through areas are flattened onto white — right for product photos on white backgrounds, wrong for logos and overlays. If the transparency matters, convert to PNG or WebP instead; both carry it through untouched.</p>
       </div>
-      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <div class="py-2">
         <h2 class="font-semibold text-xl mb-3">Quality, briefly</h2>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Quality only applies to JPG and WebP output — PNG is lossless, so the slider steps aside. At 90 the conversion is visually indistinguishable from the original; 75–80 is the sweet spot for web use, where files shrink hard and screens can't tell the difference.</p>
       </div>

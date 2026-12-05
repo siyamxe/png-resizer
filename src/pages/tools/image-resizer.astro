@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
+import Benefits from '../../components/Benefits.astro';
 import ImageResizer from '../../components/ImageResizer.astro';
 ---
 
@@ -15,16 +16,18 @@ import ImageResizer from '../../components/ImageResizer.astro';
 
     <ImageResizer />
 
+    <Benefits />
+
     <HowTo title="How to Resize an Image?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Enter a <strong>target size</strong> in pixels, or pick a scale like 50%.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
 
     <!-- SEO content -->
-    <section class="mt-14 space-y-4">
-      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+    <section class="mt-16 space-y-10 max-w-3xl">
+      <div class="py-2">
         <h2 class="font-semibold text-xl mb-3">Exact pixels vs percentage</h2>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4"><strong>Exact pixels</strong> are for fixed slots: an 800 px listing image, a 1920 px hero, a 512 px app icon. Every image comes out at exactly the size the slot demands.</p>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed"><strong>Percentage</strong> is for mixed batches. At 50%, a 4000 px photo and a 1200 px screenshot each keep their proportions and their relative sizes — one setting, no maths per file.</p>
       </div>
-      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <div class="py-2">
         <h2 class="font-semibold text-xl mb-3">Which format to keep</h2>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed"><strong>PNG</strong> is the safe default — lossless, with transparency and sharp edges kept perfect. Choose <strong>JPG</strong> for photos headed anywhere compatibility matters (transparency becomes white), and <strong>WebP</strong> for the web, where it is usually the smallest of the three.</p>
       </div>

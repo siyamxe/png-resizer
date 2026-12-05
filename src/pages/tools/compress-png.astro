@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
+import Benefits from '../../components/Benefits.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
@@ -15,21 +16,23 @@ import Compressor from '../../components/Compressor.astro';
 
     <Compressor presetFormat="png" />
 
+    <Benefits />
+
     <HowTo title="How to Compress a PNG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Move the <strong>quality</strong> slider and watch each file size update live.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
 
     <!-- SEO content -->
-    <section class="mt-14 space-y-4">
-      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+    <section class="mt-16 space-y-10 max-w-3xl">
+      <div class="py-2">
         <h2 class="font-semibold text-xl mb-3">When to use PNG</h2>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">PNG is lossless: screenshots, logos, icons and text stay pixel-perfect, and it supports full transparency. That is exactly what you want for graphics — and exactly why photo PNGs are enormous. A single phone photo saved as PNG can be 10–20 MB.</p>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed">The compressor above is pre-set to output PNG. At quality 100 the output is lossless; lower the quality and the tool trims the color palette instead, which shrinks graphics dramatically while keeping edges crisp.</p>
       </div>
-      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <div class="py-2">
         <h2 class="font-semibold text-xl mb-3">Quality guidance for PNG</h2>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">For screenshots and logos, start at quality 100 (lossless) and check the size. If it is still too big, step down gradually — palette reduction is usually invisible on flat-color graphics long before it shows on photos.</p>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Honestly, though: if the image is a photograph, PNG is the wrong tool. Convert it to JPG or WebP instead and it will be a fraction of the size at the same visible quality. Keep PNG for graphics; convert photos.</p>
       </div>
-      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <div class="py-2">
         <h2 class="font-semibold text-xl mb-3">Tips</h2>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Resizing is the fastest win for oversized screenshots — a 4K capture displayed at half size does not need its full 3840 px. Set a max width and watch the size fall.</p>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Need a PNG under a strict limit? Lower the max dimensions first, then the quality. And if a PNG barely shrinks, it may already be well-optimized — the tool keeps your original and says so.</p>
