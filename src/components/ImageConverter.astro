@@ -690,6 +690,17 @@ const formatOptions = [
       scheduleReprocess();
     });
 
+    /* Footer shortcuts like /tools/image-converter?to=pdf preselect a format. */
+    try {
+      var want = new URLSearchParams(location.search).get("to");
+      var wantMap = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", avif: "image/avif", bmp: "image/bmp", ico: "image/x-icon", pdf: "application/pdf", svg: "image/svg+xml", tiff: "image/tiff", tga: "image/x-tga", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
+      if (want && wantMap[want]) {
+        settings.format = wantMap[want];
+        formatSel.value = wantMap[want];
+        updateFormatUI();
+      }
+    } catch (e) {}
+
     function setMode(next) {
       mode = next;
       $("cv-modeSingle").classList.toggle("active", mode === "single");
