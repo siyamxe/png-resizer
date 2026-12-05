@@ -11,9 +11,13 @@ const formatOptions = [
   { fmt: 'image/jpeg', label: 'JPG' },
   { fmt: 'image/png', label: 'PNG' },
   { fmt: 'image/webp', label: 'WebP' },
+  { fmt: 'application/pdf', label: 'PDF' },
+  { fmt: 'image/svg+xml', label: 'SVG' },
   { fmt: 'image/avif', label: 'AVIF' },
+  { fmt: 'image/tiff', label: 'TIFF' },
   { fmt: 'image/bmp', label: 'BMP' },
   { fmt: 'image/x-icon', label: 'ICO — favicon' },
+  { fmt: 'image/x-tga', label: 'TGA' },
 ];
 ---
 
@@ -168,8 +172,8 @@ const formatOptions = [
       "image/jpeg": "Applies to JPG output. 90 is near-original; 75–80 is the web sweet spot.",
       "image/webp": "Applies to WebP output. 75–90 keeps detail at a fraction of the size."
     };
-    var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/bmp": "bmp", "image/x-icon": "ico" };
-    var LABEL = { "image/jpeg": "JPG", "image/png": "PNG", "image/webp": "WebP", "image/gif": "GIF", "image/svg+xml": "SVG", "image/avif": "AVIF", "image/bmp": "BMP", "image/x-icon": "ICO" };
+    var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/bmp": "bmp", "image/x-icon": "ico", "application/pdf": "pdf", "image/svg+xml": "svg", "image/tiff": "tiff", "image/x-tga": "tga" };
+    var LABEL = { "image/jpeg": "JPG", "image/png": "PNG", "image/webp": "WebP", "image/gif": "GIF", "image/svg+xml": "SVG", "image/avif": "AVIF", "image/bmp": "BMP", "image/x-icon": "ICO", "application/pdf": "PDF", "image/tiff": "TIFF", "image/x-tga": "TGA" };
 
     function formatLabel(type, name) {
       if (LABEL[type]) return LABEL[type];
@@ -321,6 +325,84 @@ const formatOptions = [
       });
     }
 
+    function canvasToTiffBlob(canvas) {
+      var w = canvas.width, h = canvas.height;
+      var data = canvas.getContext("2d").getImageData(0, 0, w, h).data;
+      var pixelBytes = w * h * 3;
+      var bitsOffset = 8 + pixelBytes;
+      var ifdOffset = bitsOffset + 6;
+      var total = ifdOffset + 2 + 9 * 12 + 4;
+      var buf = new ArrayBuffer(total);
+      var v = new DataView(buf);
+      var u8 = new Uint8Array(buf);
+      v.setUint16(0, 0x4949, false);
+      v.setUint16(2, 42, true);
+      v.setUint32(4, ifdOffset, true);
+      for (var i = 0; i < w * h; i++) {
+        var o = 8 + i * 3, s = i * 4;
+        u8[o] = data[s]; u8[o + 1] = data[s + 1]; u8[o + 2] = data[s + 2];
+      }
+      v.setUint16(bitsOffset, 8, true); v.setUint16(bitsOffset + 2, 8, true); v.setUint16(bitsOffset + 4, 8, true);
+      var entries = [
+        [256, 4, 1, w], [257, 4, 1, h], [258, 3, 3, bitsOffset],
+        [259, 3, 1, 1], [262, 3, 1, 2], [273, 4, 1, 8],
+        [277, 3, 1, 3], [278, 4, 1, h], [279, 4, 1, pixelBytes]
+      ];
+      v.setUint16(ifdOffset, entries.length, true);
+      entries.forEach(function (e, idx) {
+        var p = ifdOffset + 2 + idx * 12;
+        v.setUint16(p, e[0], true);
+        v.setUint16(p + 2, e[1], true);
+        v.setUint32(p + 4, e[2], true);
+        if (e[1] === 3 && e[2] === 1) v.setUint16(p + 8, e[3], true);
+        else v.setUint32(p + 8, e[3], true);
+      });
+      v.setUint32(ifdOffset + 2 + entries.length * 12, 0, true);
+      return new Blob([buf], { type: "image/tiff" });
+    }
+
+    function canvasToTgaBlob(canvas) {
+      var w = canvas.width, h = canvas.height;
+      var data = canvas.getContext("2d").getImageData(0, 0, w, h).data;
+      var buf = new ArrayBuffer(18 + w * h * 3);
+      var v = new DataView(buf);
+      var u8 = new Uint8Array(buf);
+      v.setUint8(2, 2);
+      v.setUint16(12, w, true);
+      v.setUint16(14, h, true);
+      v.setUint8(16, 24);
+      v.setUint8(17, 0x20);
+      for (var i = 0; i < w * h; i++) {
+        var o = 18 + i * 3, s = i * 4;
+        u8[o] = data[s + 2]; u8[o + 1] = data[s + 1]; u8[o + 2] = data[s];
+      }
+      return new Blob([buf], { type: "image/x-tga" });
+    }
+
+    function jpegBlobToPdfBlob(jpegBlob, w, h) {
+      return jpegBlob.arrayBuffer().then(function (jpgBuf) {
+        var chunks = [];
+        var offset = 0;
+        function pushStr(s) { var b = new TextEncoder().encode(s); chunks.push(b); offset += b.byteLength; }
+        function pushBytes(b) { chunks.push(b); offset += b.byteLength; }
+        var offsets = [];
+        pushStr("%PDF-1.3\n");
+        offsets[1] = offset; pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+        offsets[2] = offset; pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+        offsets[3] = offset; pushStr("3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + w + " " + h + "] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n");
+        offsets[4] = offset; pushStr("4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + w + " /Height " + h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpgBuf.byteLength + " >>\nstream\n");
+        pushBytes(new Uint8Array(jpgBuf));
+        pushStr("\nendstream\nendobj\n");
+        var content = "q " + w + " 0 0 " + h + " 0 0 cm /Im1 Do Q";
+        offsets[5] = offset; pushStr("5 0 obj\n<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream\nendobj\n");
+        var xref = offset;
+        pushStr("xref\n0 6\n0000000000 65535 f \n");
+        for (var i = 1; i <= 5; i++) pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+        pushStr("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF");
+        return new Blob(chunks, { type: "application/pdf" });
+      });
+    }
+
     function convertImage(item, img) {
       return new Promise(function (resolve) {
         var outType = settings.format;
@@ -328,7 +410,7 @@ const formatOptions = [
         var canvas = document.createElement("canvas");
         canvas.width = w; canvas.height = h;
         var ctx = canvas.getContext("2d");
-        if (outType === "image/jpeg" || outType === "image/bmp") {
+        if (outType === "image/jpeg" || outType === "image/bmp" || outType === "application/pdf" || outType === "image/tiff" || outType === "image/x-tga") {
           ctx.fillStyle = "#ffffff";
           ctx.fillRect(0, 0, w, h);
         }
@@ -350,6 +432,34 @@ const formatOptions = [
 
         if (outType === "image/bmp") {
           finish(canvasToBmpBlob(canvas), "image/bmp");
+          return;
+        }
+        if (outType === "image/tiff") {
+          finish(canvasToTiffBlob(canvas), "image/tiff");
+          return;
+        }
+        if (outType === "image/x-tga") {
+          finish(canvasToTgaBlob(canvas), "image/x-tga");
+          return;
+        }
+        if (outType === "application/pdf") {
+          canvas.toBlob(function (jb) {
+            if (!jb) { finish(null, "application/pdf"); return; }
+            jpegBlobToPdfBlob(jb, w, h).then(function (pb) { finish(pb, "application/pdf"); });
+          }, "image/jpeg", settings.quality / 100);
+          return;
+        }
+        if (outType === "image/svg+xml") {
+          canvas.toBlob(function (pb2) {
+            if (!pb2) { finish(null, "image/svg+xml"); return; }
+            var reader = new FileReader();
+            reader.onload = function () {
+              var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '"><image width="' + w + '" height="' + h + '" href="' + reader.result + '"/></svg>';
+              finish(new Blob([svg], { type: "image/svg+xml" }), "image/svg+xml");
+            };
+            reader.onerror = function () { finish(null, "image/svg+xml"); };
+            reader.readAsDataURL(pb2);
+          }, "image/png");
           return;
         }
         if (outType === "image/x-icon") {
@@ -524,7 +634,7 @@ const formatOptions = [
     }
 
     function updateFormatUI() {
-      qualityInput.disabled = settings.format === "image/png" || settings.format === "image/bmp" || settings.format === "image/x-icon";
+      qualityInput.disabled = ["image/png", "image/bmp", "image/x-icon", "image/svg+xml", "image/tiff", "image/x-tga"].indexOf(settings.format) !== -1;
     }
 
     formatSel.addEventListener("change", function () {
