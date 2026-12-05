@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HowTo from '../../components/HowTo.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
@@ -13,6 +14,8 @@ import Compressor from '../../components/Compressor.astro';
     </div>
 
     <Compressor presetFormat="webp" />
+
+    <HowTo title="How to Compress a WebP?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Move the <strong>quality</strong> slider and watch each file size update live.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
 
     <!-- SEO content -->
     <section class="mt-14 space-y-4">

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HowTo from '../../components/HowTo.astro';
 import ImageConverter from '../../components/ImageConverter.astro';
 ---
 
@@ -13,6 +14,8 @@ import ImageConverter from '../../components/ImageConverter.astro';
     </div>
 
     <ImageConverter />
+
+    <HowTo title="How to Convert an Image?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Choose the <strong>target format</strong> — JPG, PNG, WebP, PDF, DOCX and more.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
 
     <!-- SEO content -->
     <section class="mt-14 space-y-4">

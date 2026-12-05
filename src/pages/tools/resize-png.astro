@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HowTo from '../../components/HowTo.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
@@ -14,13 +15,10 @@ import Compressor from '../../components/Compressor.astro';
 
     <Compressor presetFormat="png" presetMaxDim={1920} />
 
+    <HowTo title="How to Resize a PNG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your PNGs into the box.", "Pick a <strong>target size</strong> from the Max width / height dropdown — results update instantly.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
+
     <!-- SEO content -->
     <section class="mt-14 space-y-4">
-      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
-        <h2 class="font-semibold text-xl mb-3">How to resize a PNG</h2>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Drop your PNGs above — the tool is already set to PNG output with a 1920 px cap. Use the <strong>Max width / height</strong> dropdown to pick a different size, and every image re-processes instantly so you can watch the new dimensions and file size before downloading.</p>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Resizing is proportional: the cap applies to the longest side and the other side scales to match, so nothing is ever stretched or squished. Download files one by one, or all of them as a ZIP.</p>
-      </div>
       <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
         <h2 class="font-semibold text-xl mb-3">Common PNG sizes</h2>
         <ul class="text-gray-600 dark:text-gray-300 leading-relaxed space-y-2 list-disc pl-5">

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Compressor from '../components/Compressor.astro';
+import HowTo from '../components/HowTo.astro';
 
 const webAppJsonLd = {
   '@context': 'https://schema.org',
@@ -47,6 +48,8 @@ const webAppJsonLd = {
       <a href="/tools" class="text-[0.95rem] font-medium text-gray-900 dark:text-gray-100 underline decoration-gray-300 dark:decoration-gray-600 underline-offset-4 hover:decoration-gray-900 dark:hover:decoration-gray-100 transition-colors">View all tools <span aria-hidden="true">→</span></a>
     </nav>
 
+    <HowTo title="How to Resize a PNG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your PNGs into the box.", "Set the <strong>max size</strong> and quality — every result updates instantly.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
+
     <!-- How it works / why -->
     <section class="max-w-3xl mx-auto py-16">
       <h2 class="text-3xl font-bold tracking-tight mb-4">How it works</h2>
@@ -62,29 +65,6 @@ const webAppJsonLd = {
         by policy — your PNGs technically cannot be seen, kept or shared.
       </p>
 
-      <div class="divide-y divide-gray-200 dark:divide-gray-800 border-t border-b border-gray-200 dark:border-gray-800">
-        <div class="flex gap-5 py-7">
-          <span class="font-mono text-sm text-gray-400 pt-1" aria-hidden="true">1</span>
-          <div>
-            <h3 class="font-semibold text-lg mb-1.5">Drop your PNGs</h3>
-            <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Drag files in, browse, or paste a screenshot straight from your clipboard — batches are fine.</p>
-          </div>
-        </div>
-        <div class="flex gap-5 py-7">
-          <span class="font-mono text-sm text-gray-400 pt-1" aria-hidden="true">2</span>
-          <div>
-            <h3 class="font-semibold text-lg mb-1.5">Resize &amp; tune live</h3>
-            <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Set a max size, move the quality slider, or switch format, and every PNG re-processes instantly.</p>
-          </div>
-        </div>
-        <div class="flex gap-5 py-7">
-          <span class="font-mono text-sm text-gray-400 pt-1" aria-hidden="true">3</span>
-          <div>
-            <h3 class="font-semibold text-lg mb-1.5">Compare, then save</h3>
-            <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Check edges and transparency with the before/after slider, then download one by one or all as a ZIP.</p>
-          </div>
-        </div>
-      </div>
 
       <h2 class="text-3xl font-bold tracking-tight mt-16 mb-4">Why do PNGs get so big?</h2>
       <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
