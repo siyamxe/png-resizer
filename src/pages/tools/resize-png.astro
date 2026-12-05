@@ -16,33 +16,8 @@ import Compressor from '../../components/Compressor.astro';
 
     <Compressor presetFormat="png" presetMaxDim={1920} />
 
+    <HowTo title="How to Resize a PNG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your PNGs into the box.", "Pick a <strong>target size</strong> from the Max width / height dropdown — results update instantly.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
 
-    <HowTo title="How to Resize a PNG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your PNGs into the box.", "Pick a <strong>target size</strong> from the Max width / height dropdown — results update instantly.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
-
-    <!-- SEO content -->
-    <section class="mt-16 space-y-10 max-w-3xl">
-      <div class="py-2">
-        <h2 class="font-semibold text-xl mb-3">Common PNG sizes</h2>
-        <ul class="text-gray-600 dark:text-gray-300 leading-relaxed space-y-2 list-disc pl-5">
-          <li><strong>1920 px — Full HD:</strong> website heroes, slides and full-screen graphics.</li>
-          <li><strong>1280 px — blog / email:</strong> article graphics and newsletter images, wide enough for retina slots at half size.</li>
-          <li><strong>800 px — thumbnail:</strong> previews, cards and listing images.</li>
-          <li><strong>512 px — app icon / sticker:</strong> the standard submission size for app icons and chat stickers.</li>
-          <li><strong>16–48 px — favicons:</strong> browser tab icons are tiny; a resized PNG is the usual starting point.</li>
-        </ul>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-4">The presets in the tool cover 800 px and up, which is where almost all resizing jobs live. For icon and favicon targets, resize here first, then do the final small step in your icon pipeline — starting from a clean, correctly-proportioned PNG.</p>
-      </div>
-      <div class="py-2">
-        <h2 class="font-semibold text-xl mb-3">Resizing vs compressing a PNG</h2>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">They solve different problems. <strong>Resizing</strong> changes the dimensions — fewer pixels. <strong>Compressing</strong> keeps the dimensions and cuts the bytes, for PNG mainly by trimming the color palette below quality 100.</p>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">If a PNG will be displayed smaller than its real size, resize first — it is the bigger lever by far, and the file gets smaller as a side effect. If the dimensions are already right and only the weight is wrong, head to <a class="font-medium text-gray-900 dark:text-gray-100 underline decoration-gray-300 dark:decoration-gray-600 underline-offset-4 hover:decoration-gray-900 dark:hover:decoration-gray-100 transition-colors" href="/tools/compress-png">Compress PNG</a> instead. Most oversized screenshots want both.</p>
-      </div>
-      <div class="py-2">
-        <h2 class="font-semibold text-xl mb-3">Transparency stays transparent</h2>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Resizing here never flattens your image onto a white background — that is what happens when you convert a PNG to JPG. The alpha channel is carried through the resize and the re-encode, so logos, cut-outs and overlays keep their transparent edges.</p>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Edges stay clean too: the before/after comparison slider on every result lets you check fine lines and transparent boundaries at full size before you download.</p>
-      </div>
-    </section>
   </div>
 </Layout>

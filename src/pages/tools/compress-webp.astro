@@ -16,27 +16,8 @@ import Compressor from '../../components/Compressor.astro';
 
     <Compressor presetFormat="webp" />
 
+    <HowTo title="How to Compress a WebP?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Move the <strong>quality</strong> slider and watch each file size update live.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
 
-    <HowTo title="How to Compress a WebP?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Move the <strong>quality</strong> slider and watch each file size update live.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
-
-    <!-- SEO content -->
-    <section class="mt-16 space-y-10 max-w-3xl">
-      <div class="py-2">
-        <h2 class="font-semibold text-xl mb-3">When to use WebP</h2>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Google's modern format beats JPEG by roughly 25–35% at equal quality and supports transparency like PNG. It is supported by every current browser, which makes it the best default for websites: smaller pages, faster loads, same pictures.</p>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">The compressor above is pre-set to output WebP. Converting a batch of camera JPEGs to WebP at quality 80 is usually the single biggest easy win for a slow page or a full storage drive.</p>
-      </div>
-      <div class="py-2">
-        <h2 class="font-semibold text-xl mb-3">Quality guidance for WebP</h2>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Quality 80 for almost everything — the same rule as JPEG, at a smaller file. Heroes and product images that visitors zoom into deserve 80–85; thumbnails and previews are fine at 65–75.</p>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">WebP handles transparency, so it can replace PNG for web graphics too — often at a tenth of the size. The main place not to use it is outside the web: some older desktop apps and print workflows still prefer JPG or PNG.</p>
-      </div>
-      <div class="py-2">
-        <h2 class="font-semibold text-xl mb-3">Tips</h2>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Convert, then resize: WebP conversion plus a sensible max dimension (1920 px for heroes, 1280 px for article images) compounds — the two cuts multiply rather than add.</p>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Check with your own eyes before you ship. Every result has a before/after comparison slider, so you can confirm the smaller file actually looks the same.</p>
-      </div>
-    </section>
   </div>
 </Layout>
