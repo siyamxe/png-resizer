@@ -6,7 +6,7 @@ import Faq from '../../components/Faq.astro';
 import ImageConverter from '../../components/ImageConverter.astro';
 ---
 
-<Layout title="Image Converter — Convert JPG, PNG & WebP Free" description="Convert images between JPG, PNG and WebP free, right in your browser: no uploads, no sign-up. Control quality, keep transparency where the format supports it.">
+<Layout title="Image Converter, Convert JPG, PNG & WebP Free" description="Convert images between JPG, PNG and WebP free, right in your browser: no uploads, no sign-up. Control quality, keep transparency where the format supports it.">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
 
     <!-- Header -->
@@ -17,9 +17,9 @@ import ImageConverter from '../../components/ImageConverter.astro';
 
     <ImageConverter />
 
-    <HowTo variant="convert" title="How to Convert an Image?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Choose the <strong>target format</strong> — JPG, PNG, WebP, PDF, DOCX and more.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
+    <HowTo variant="convert" title="How to Convert an Image?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Choose the <strong>target format</strong>, JPG, PNG, WebP, PDF, DOCX and more.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
-    <Faq sub="Quick answers about converting images with this tool." items={[{ q: "Which formats can I convert to?", a: "JPG, PNG, WebP, PDF, DOCX (Word), SVG, AVIF, TIFF, BMP, ICO and TGA. JPG is the default — the most compatible format everywhere."}, { q: "What happens to transparency in JPG, PDF or DOCX?", a: "Those formats have no transparency, so transparent areas are placed on white. Keep PNG, WebP, AVIF or SVG output if you need transparency preserved."}, { q: "Is the DOCX a real Word file?", a: "Yes — a standard .docx with your image placed on the page at print size. It opens in Microsoft Word, Google Docs and LibreOffice."}, { q: "Can I convert multiple images at once?", a: "Yes. Switch to Bulk mode, drop the batch, and download every converted file together as one ZIP."}, { q: "Does converting reduce quality?", a: "PNG, TIFF and BMP outputs are lossless. JPG, WebP and AVIF use the quality slider — 90 is near-original, lower values trade a little detail for much smaller files."}, { q: "Are my images uploaded to a server?", a: "No. Everything happens locally in your browser — your files never leave your device, so there is nothing to store, share or leak."}]} />
+    <Faq sub="Quick answers about converting images with this tool." items={[{ q: "Which formats can I convert to?", a: "JPG, PNG, WebP, PDF, DOCX (Word), SVG, AVIF, TIFF, BMP, ICO and TGA. JPG is the default, the most compatible format everywhere."}, { q: "What happens to transparency in JPG, PDF or DOCX?", a: "Those formats have no transparency, so transparent areas are placed on white. Keep PNG, WebP, AVIF or SVG output if you need transparency preserved."}, { q: "Is the DOCX a real Word file?", a: "Yes, a standard .docx with your image placed on the page at print size. It opens in Microsoft Word, Google Docs and LibreOffice."}, { q: "Can I convert multiple images at once?", a: "Yes. Switch to Bulk mode, drop the batch, and download every converted file together as one ZIP."}, { q: "Does converting reduce quality?", a: "PNG, TIFF and BMP outputs are lossless. JPG, WebP and AVIF use the quality slider, 90 is near-original, lower values trade a little detail for much smaller files."}, { q: "Are my images uploaded to a server?", a: "No. Everything happens locally in your browser, your files never leave your device, so there is nothing to store, share or leak."}]} />
 
   </div>
 </Layout>

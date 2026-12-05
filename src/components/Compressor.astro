@@ -1,6 +1,6 @@
 ---
 /**
- * Compressor — the tool, ported faithfully from the single-file site.
+ * Compressor, the tool, ported faithfully from the single-file site.
  * All element IDs match the original so the ported client JS works unchanged
  * (minus the old hash-router, which Astro routing replaces).
  * The client JS builds file rows dynamically with the original class names,
@@ -23,13 +23,13 @@ const MIME: Record<string, string> = {
 const initialFormat = MIME[presetFormat] ?? 'auto';
 
 const FORMAT_NOTES: Record<string, string> = {
-  auto: "Keeps each file's format. WebP is usually 25–35% smaller than JPG at the same quality.",
-  'image/jpeg': 'Converts everything to JPG. Best compatibility — but transparency becomes white.',
-  'image/webp': 'Converts everything to WebP — typically the smallest files for the web.',
+  auto: "Keeps each file's format. WebP is usually 25-35% smaller than JPG at the same quality.",
+  'image/jpeg': 'Converts everything to JPG. Best compatibility, but transparency becomes white.',
+  'image/webp': 'Converts everything to WebP, typically the smallest files for the web.',
   'image/png': 'Converts everything to PNG. Lossless at quality 100; lower quality trims the color palette.',
-  'image/avif': 'Converts everything to AVIF — the smallest files, in modern browsers.',
-  'image/bmp': 'Converts everything to BMP. Uncompressed and large — for legacy tools that need it.',
-  'image/x-icon': 'Converts everything to a Windows icon (.ico), max 256 px — made for favicons.',
+  'image/avif': 'Converts everything to AVIF, the smallest files, in modern browsers.',
+  'image/bmp': 'Converts everything to BMP. Uncompressed and large, for legacy tools that need it.',
+  'image/x-icon': 'Converts everything to a Windows icon (.ico), max 256 px · made for favicons.',
 };
 
 const formatToggle = [
@@ -92,12 +92,12 @@ const formatMore = [];
       <label for="maxDim" class="block text-sm font-semibold mb-2.5" data-i18n="setMaxDim">Max width / height</label>
       <select id="maxDim" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.92rem] font-medium">
         <option value="0" selected={presetMaxDim === 0} data-i18n="dimOriginal">Original size</option>
-        <option value="3840" selected={presetMaxDim === 3840}>3840 px — 4K</option>
-        <option value="2560" selected={presetMaxDim === 2560}>2560 px — QHD</option>
-        <option value="1920" selected={presetMaxDim === 1920}>1920 px — Full HD</option>
-        <option value="1600" selected={presetMaxDim === 1600} data-i18n="dimHero">1600 px — web hero</option>
-        <option value="1280" selected={presetMaxDim === 1280} data-i18n="dimBlog">1280 px — blog / email</option>
-        <option value="800" selected={presetMaxDim === 800} data-i18n="dimThumb">800 px — thumbnail</option>
+        <option value="3840" selected={presetMaxDim === 3840}>3840 px · 4K</option>
+        <option value="2560" selected={presetMaxDim === 2560}>2560 px · QHD</option>
+        <option value="1920" selected={presetMaxDim === 1920}>1920 px · Full HD</option>
+        <option value="1600" selected={presetMaxDim === 1600} data-i18n="dimHero">1600 px · web hero</option>
+        <option value="1280" selected={presetMaxDim === 1280} data-i18n="dimBlog">1280 px · blog / email</option>
+        <option value="800" selected={presetMaxDim === 800} data-i18n="dimThumb">800 px · thumbnail</option>
         <option value="custom">Custom size…</option>
       </select>
       <div id="customSize" class="hidden mt-3 flex gap-2">

@@ -1,6 +1,6 @@
 ---
 /**
- * ImageResizer — a dedicated resizing tool, sibling of Compressor.
+ * ImageResizer, a dedicated resizing tool, sibling of Compressor.
  * Distinct job: exact output dimensions (pixels or percentage), any format.
  * All element IDs are rz- prefixed so this component can never collide with
  * Compressor's IDs. Dynamic rows reuse Compressor's class vocabulary, so the
@@ -89,7 +89,7 @@ const formatButtons = [
 <div class="toast" id="rz-toast" role="status"></div>
 
 <style is:global>
-  /* Carried from Compressor.astro — the resizer page does not load Compressor,
+  /* Carried from Compressor.astro, the resizer page does not load Compressor,
      so the shared dynamic-row vocabulary is defined here too. */
   .results { display: none; }
   .results.show { display: block; }
@@ -181,9 +181,9 @@ const formatButtons = [
 
     var FORMAT_NOTES = {
       "auto": "Keeps each file's own format.",
-      "image/png": "Outputs PNG — transparency preserved, lossless.",
-      "image/jpeg": "Outputs JPG — transparency becomes white.",
-      "image/webp": "Outputs WebP — small files, transparency kept."
+      "image/png": "Outputs PNG, transparency preserved, lossless.",
+      "image/jpeg": "Outputs JPG, transparency becomes white.",
+      "image/webp": "Outputs WebP, small files, transparency kept."
     };
     var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 

@@ -1,6 +1,6 @@
 ---
 /**
- * ImageConverter — a dedicated format-conversion tool, sibling of Compressor.
+ * ImageConverter, a dedicated format-conversion tool, sibling of Compressor.
  * Distinct job: change format (PNG / JPG / WebP) at a chosen quality.
  * All element IDs are cv- prefixed so this component can never collide with
  * Compressor's IDs. Dynamic rows reuse Compressor's class vocabulary, so the
@@ -12,12 +12,12 @@ const formatOptions = [
   { fmt: 'image/png', label: 'PNG' },
   { fmt: 'image/webp', label: 'WebP' },
   { fmt: 'application/pdf', label: 'PDF' },
-  { fmt: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', label: 'DOCX — Word' },
+  { fmt: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', label: 'DOCX, Word' },
   { fmt: 'image/svg+xml', label: 'SVG' },
   { fmt: 'image/avif', label: 'AVIF' },
   { fmt: 'image/tiff', label: 'TIFF' },
   { fmt: 'image/bmp', label: 'BMP' },
-  { fmt: 'image/x-icon', label: 'ICO — favicon' },
+  { fmt: 'image/x-icon', label: 'ICO, favicon' },
   { fmt: 'image/x-tga', label: 'TGA' },
 ];
 ---
@@ -82,7 +82,7 @@ const formatOptions = [
 <div class="toast" id="cv-toast" role="status"></div>
 
 <style is:global>
-  /* Carried from Compressor.astro — the converter page does not load
+  /* Carried from Compressor.astro, the converter page does not load
      Compressor, so the shared dynamic-row vocabulary is defined here too. */
   .results { display: none; }
   .results.show { display: block; }
@@ -164,14 +164,14 @@ const formatOptions = [
     var toastTimer = null;
 
     var FORMAT_NOTES = {
-      "image/png": "PNG is lossless — transparency and every pixel preserved.",
-      "image/jpeg": "JPG is the universal photo format — smallest with photos, no transparency.",
-      "image/webp": "WebP is the modern web format — small files, transparency kept."
+      "image/png": "PNG is lossless, transparency and every pixel preserved.",
+      "image/jpeg": "JPG is the universal photo format, smallest with photos, no transparency.",
+      "image/webp": "WebP is the modern web format, small files, transparency kept."
     };
     var QUALITY_NOTES = {
-      "image/png": "PNG is lossless — quality doesn't apply.",
-      "image/jpeg": "Applies to JPG output. 90 is near-original; 75–80 is the web sweet spot.",
-      "image/webp": "Applies to WebP output. 75–90 keeps detail at a fraction of the size."
+      "image/png": "PNG is lossless, quality doesn't apply.",
+      "image/jpeg": "Applies to JPG output. 90 is near-original; 75-80 is the web sweet spot.",
+      "image/webp": "Applies to WebP output. 75-90 keeps detail at a fraction of the size."
     };
     var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/bmp": "bmp", "image/x-icon": "ico", "application/pdf": "pdf", "image/svg+xml": "svg", "image/tiff": "tiff", "image/x-tga": "tga", "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx" };
     var LABEL = { "image/jpeg": "JPG", "image/png": "PNG", "image/webp": "WebP", "image/gif": "GIF", "image/svg+xml": "SVG", "image/avif": "AVIF", "image/bmp": "BMP", "image/x-icon": "ICO", "application/pdf": "PDF", "image/tiff": "TIFF", "image/x-tga": "TGA", "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "DOCX" };
@@ -532,7 +532,7 @@ const formatOptions = [
             return;
           }
           if (outType === "image/avif" && blob.type !== "image/avif") {
-            if (!avifWarned) { avifWarned = true; showToast("AVIF isn't supported in this browser — saved as PNG instead."); }
+            if (!avifWarned) { avifWarned = true; showToast("AVIF isn't supported in this browser, saved as PNG instead."); }
             finish(blob, blob.type || "image/png");
             return;
           }
