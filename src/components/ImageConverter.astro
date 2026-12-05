@@ -12,6 +12,7 @@ const formatOptions = [
   { fmt: 'image/png', label: 'PNG' },
   { fmt: 'image/webp', label: 'WebP' },
   { fmt: 'application/pdf', label: 'PDF' },
+  { fmt: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', label: 'DOCX — Word' },
   { fmt: 'image/svg+xml', label: 'SVG' },
   { fmt: 'image/avif', label: 'AVIF' },
   { fmt: 'image/tiff', label: 'TIFF' },
@@ -172,8 +173,8 @@ const formatOptions = [
       "image/jpeg": "Applies to JPG output. 90 is near-original; 75–80 is the web sweet spot.",
       "image/webp": "Applies to WebP output. 75–90 keeps detail at a fraction of the size."
     };
-    var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/bmp": "bmp", "image/x-icon": "ico", "application/pdf": "pdf", "image/svg+xml": "svg", "image/tiff": "tiff", "image/x-tga": "tga" };
-    var LABEL = { "image/jpeg": "JPG", "image/png": "PNG", "image/webp": "WebP", "image/gif": "GIF", "image/svg+xml": "SVG", "image/avif": "AVIF", "image/bmp": "BMP", "image/x-icon": "ICO", "application/pdf": "PDF", "image/tiff": "TIFF", "image/x-tga": "TGA" };
+    var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/bmp": "bmp", "image/x-icon": "ico", "application/pdf": "pdf", "image/svg+xml": "svg", "image/tiff": "tiff", "image/x-tga": "tga", "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx" };
+    var LABEL = { "image/jpeg": "JPG", "image/png": "PNG", "image/webp": "WebP", "image/gif": "GIF", "image/svg+xml": "SVG", "image/avif": "AVIF", "image/bmp": "BMP", "image/x-icon": "ICO", "application/pdf": "PDF", "image/tiff": "TIFF", "image/x-tga": "TGA", "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "DOCX" };
 
     function formatLabel(type, name) {
       if (LABEL[type]) return LABEL[type];
@@ -403,6 +404,44 @@ const formatOptions = [
       });
     }
 
+    function jpegBlobToDocxBlob(jpegBlob, w, h) {
+      var maxW = 6.5 * 914400;
+      var cx = Math.round(w / 96 * 914400);
+      var cy = Math.round(h / 96 * 914400);
+      if (cx > maxW) { cy = Math.round(cy * maxW / cx); cx = maxW; }
+      var documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+        + '<w:body><w:p><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
+        + '<wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="1" name="image1.jpg"/>'
+        + '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic>'
+        + '<pic:nvPicPr><pic:cNvPr id="0" name="image1.jpg"/><pic:cNvPicPr/></pic:nvPicPr>'
+        + '<pic:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+        + '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+        + '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>'
+        + '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>'
+        + '</w:body></w:document>';
+      var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        + '<Default Extension="xml" ContentType="application/xml"/>'
+        + '<Default Extension="jpg" ContentType="image/jpeg"/>'
+        + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+      var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+      var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.jpg"/></Relationships>';
+      var zip = new JSZip();
+      zip.file("[Content_Types].xml", contentTypes);
+      zip.folder("_rels").file(".rels", rootRels);
+      var word = zip.folder("word");
+      word.file("document.xml", documentXml);
+      word.folder("_rels").file("document.xml.rels", docRels);
+      word.folder("media").file("image1.jpg", jpegBlob);
+      return zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    }
+
     function convertImage(item, img) {
       return new Promise(function (resolve) {
         var outType = settings.format;
@@ -410,7 +449,7 @@ const formatOptions = [
         var canvas = document.createElement("canvas");
         canvas.width = w; canvas.height = h;
         var ctx = canvas.getContext("2d");
-        if (outType === "image/jpeg" || outType === "image/bmp" || outType === "application/pdf" || outType === "image/tiff" || outType === "image/x-tga") {
+        if (outType === "image/jpeg" || outType === "image/bmp" || outType === "application/pdf" || outType === "image/tiff" || outType === "image/x-tga" || outType === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
           ctx.fillStyle = "#ffffff";
           ctx.fillRect(0, 0, w, h);
         }
@@ -446,6 +485,14 @@ const formatOptions = [
           canvas.toBlob(function (jb) {
             if (!jb) { finish(null, "application/pdf"); return; }
             jpegBlobToPdfBlob(jb, w, h).then(function (pb) { finish(pb, "application/pdf"); });
+          }, "image/jpeg", settings.quality / 100);
+          return;
+        }
+        if (outType === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
+          if (typeof JSZip === "undefined") { finish(null, outType); return; }
+          canvas.toBlob(function (jb) {
+            if (!jb) { finish(null, outType); return; }
+            jpegBlobToDocxBlob(jb, w, h).then(function (db) { finish(db, outType); }).catch(function () { finish(null, outType); });
           }, "image/jpeg", settings.quality / 100);
           return;
         }
