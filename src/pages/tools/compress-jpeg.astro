@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
+import Faq from '../../components/Faq.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
@@ -18,6 +19,7 @@ import Compressor from '../../components/Compressor.astro';
 
     <HowTo title="How to Compress a JPG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Move the <strong>quality</strong> slider and watch each file size update live.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
+    <Faq items={[{ q: "What quality should I use for JPG?", a: "80 is the sweet spot for most photos — near-original looks at a fraction of the size. Go 90+ for images that will be edited again, 60–70 for thumbnails."}, { q: "Will my JPG get blurry?", a: "JPG is lossy, so extreme compression softens fine detail. Use the before/after comparison on each result to check before you download."}, { q: "Can I compress many JPGs at once?", a: "Yes — switch to Bulk mode, drop the whole batch, and download everything as one ZIP."}, { q: "Are my images uploaded to a server?", a: "No. Everything happens locally in your browser — your files never leave your device, so there is nothing to store, share or leak."}]} />
 
   </div>
 </Layout>

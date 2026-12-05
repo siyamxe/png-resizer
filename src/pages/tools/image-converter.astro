@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
+import Faq from '../../components/Faq.astro';
 import ImageConverter from '../../components/ImageConverter.astro';
 ---
 
@@ -18,6 +19,7 @@ import ImageConverter from '../../components/ImageConverter.astro';
 
     <HowTo title="How to Convert an Image?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Choose the <strong>target format</strong> — JPG, PNG, WebP, PDF, DOCX and more.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
+    <Faq items={[{ q: "Which formats can I convert to?", a: "JPG, PNG, WebP, PDF, DOCX (Word), SVG, AVIF, TIFF, BMP, ICO and TGA. JPG is the default — the most compatible format everywhere."}, { q: "What happens to transparency in JPG, PDF or DOCX?", a: "Those formats have no transparency, so transparent areas are placed on white. Keep PNG, WebP, AVIF or SVG output if you need transparency preserved."}, { q: "Is the DOCX a real Word file?", a: "Yes — a standard .docx with your image placed on the page at print size. It opens in Microsoft Word, Google Docs and LibreOffice."}, { q: "Are my images uploaded to a server?", a: "No. Everything happens locally in your browser — your files never leave your device, so there is nothing to store, share or leak."}]} />
 
   </div>
 </Layout>

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Compressor from '../components/Compressor.astro';
 import HowTo from '../components/HowTo.astro';
 import Benefits from '../components/Benefits.astro';
+import Faq from '../components/Faq.astro';
 
 const webAppJsonLd = {
   '@context': 'https://schema.org',
@@ -38,6 +39,7 @@ const webAppJsonLd = {
 
     <div class="pb-20">
       <Benefits />
+    <Faq items={[{ q: "Does resizing a PNG lose quality?", a: "No. The resize itself keeps every edge and the full transparency. PNG output at quality 100 is lossless; below that, the tool trims the color palette, which is invisible on most graphics."}, { q: "Will my PNG stay transparent?", a: "Yes. The alpha channel is carried through the resize and re-encode, so logos, cut-outs and overlays keep their transparent backgrounds."}, { q: "Are my images uploaded to a server?", a: "No. Everything happens locally in your browser — your files never leave your device, so there is nothing to store, share or leak."}, { q: "Is it really free? Are there limits?", a: "Yes, free with no sign-up and no daily cap. Because the work runs on your own device, there is no server bill to pass on to you."}]} />
     </div>
 
   </div>

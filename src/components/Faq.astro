@@ -1,0 +1,22 @@
+---
+/**
+ * Faq — plain stacked Q&A at the bottom of every tool page. Short factual
+ * answers, all visible (no accordion), hairline dividers.
+ */
+interface Props {
+  items: { q: string; a: string }[];
+}
+const { items } = Astro.props;
+---
+
+<section class="mt-16 max-w-3xl">
+  <h2 class="text-2xl font-bold tracking-tight mb-2">Frequently Asked Questions</h2>
+  <div class="divide-y divide-gray-200 dark:divide-gray-800">
+    {items.map((it) => (
+      <div class="py-5">
+        <h3 class="font-semibold mb-1.5">{it.q}</h3>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">{it.a}</p>
+      </div>
+    ))}
+  </div>
+</section>

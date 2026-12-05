@@ -1,23 +1,23 @@
 ---
-const navLinks = [
-  { href: '/', label: 'PNG Resizer', i18n: undefined },
-  { href: '/tools', label: 'Tools', i18n: 'navTools' },
-  { href: '/guide', label: 'Guide', i18n: 'navGuide' },
-  { href: '/faq', label: 'FAQ', i18n: 'navFaq' },
-  { href: '/about', label: 'About', i18n: 'navAbout' },
-];
 const currentPath = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
 
-const pngTools = [
+const resizeTools = [
   { href: '/', label: 'PNG Resizer' },
-  { href: '/tools/compress-png', label: 'Compress PNG' },
-];
-const imageTools = [
+  { href: '/tools/resize-png', label: 'Resize PNG' },
   { href: '/tools/image-resizer', label: 'Image Resizer' },
-  { href: '/tools/image-converter', label: 'Image Converter' },
 ];
+const compressTools = [
+  { href: '/tools/compress-png', label: 'Compress PNG' },
+  { href: '/tools/compress-jpeg', label: 'Compress JPG' },
+  { href: '/tools/compress-webp', label: 'Compress WebP' },
+];
+const groups = [
+  { label: 'Resize', href: '/', tools: resizeTools },
+  { label: 'Compress', href: '/tools/compress-png', tools: compressTools },
+];
+const groupActive = (tools: { href: string }[]) =>
+  tools.some((t) => (t.href === '/' ? currentPath === '/' : currentPath.startsWith(t.href)));
+const convertActive = currentPath.startsWith('/tools/image-converter');
 ---
 
 <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-200/60 dark:bg-gray-950/80 dark:border-gray-800/60">
@@ -32,59 +32,39 @@ const imageTools = [
       </a>
 
       <!-- Desktop nav -->
-      <nav class="hidden md:flex items-center gap-1" aria-label="Pages">
-        {navLinks.map((link) =>
-          link.href === '/tools' ? (
-            <div class="relative group">
-              <a
-                href={link.href}
-                data-i18n={link.i18n}
-                class={`inline-flex items-center gap-1 px-3 py-2 rounded-full text-sm font-medium transition-colors ${
-                  isActive(link.href)
-                    ? 'text-gray-900 bg-gray-100 dark:text-white dark:bg-gray-800'
-                    : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
-                }`}
-              >
-                {link.label}
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </a>
-              <!-- Tools dropdown: opens on hover -->
-              <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block group-focus-within:block z-50">
-                <div class="w-[24rem] rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xl shadow-gray-900/5 p-2">
-                  <div class="grid grid-cols-2 gap-2">
-                    <div>
-                      <p class="px-3 pt-2 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500">PNG</p>
-                      {pngTools.map((tool) => (
-                        <a href={tool.href} class="block px-3 py-2 rounded-xl text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800 transition-colors">{tool.label}</a>
-                      ))}
-                    </div>
-                    <div>
-                      <p class="px-3 pt-2 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500">Image</p>
-                      {imageTools.map((tool) => (
-                        <a href={tool.href} class="block px-3 py-2 rounded-xl text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800 transition-colors">{tool.label}</a>
-                      ))}
-                    </div>
-                  </div>
-                  <div class="border-t border-gray-100 dark:border-gray-800 mt-1.5 pt-1.5">
-                    <a href="/tools" class="block px-3 py-2 rounded-xl text-sm font-medium text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors">View all tools →</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : (
+      <nav class="hidden md:flex items-center gap-1" aria-label="Tools">
+        {groups.map((g) => (
+          <div class="relative group">
             <a
-              href={link.href}
-              data-i18n={link.i18n}
-              class={`px-3 py-2 rounded-full text-sm font-medium transition-colors ${
-                isActive(link.href)
+              href={g.href}
+              class={`inline-flex items-center gap-1 px-3 py-2 rounded-full text-sm font-medium transition-colors ${
+                groupActive(g.tools)
                   ? 'text-gray-900 bg-gray-100 dark:text-white dark:bg-gray-800'
                   : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
               }`}
             >
-              {link.label}
+              {g.label}
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </a>
-          )
-        )}
+            <div class="absolute left-0 top-full pt-3 hidden group-hover:block group-focus-within:block z-50">
+              <div class="w-56 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xl shadow-gray-900/5 p-2">
+                {g.tools.map((tool) => (
+                  <a href={tool.href} class="block px-3 py-2 rounded-xl text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800 transition-colors">{tool.label}</a>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+        <a
+          href="/tools/image-converter"
+          class={`px-3 py-2 rounded-full text-sm font-medium transition-colors ${
+            convertActive
+              ? 'text-gray-900 bg-gray-100 dark:text-white dark:bg-gray-800'
+              : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
+          }`}
+        >
+          Convert
+        </a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -119,37 +99,18 @@ const imageTools = [
   <!-- Mobile menu -->
   <nav id="mobile-menu" class="hidden md:hidden border-t border-gray-200/60 dark:border-gray-800/60 bg-white/95 dark:bg-gray-950/95 backdrop-blur-lg" aria-label="Mobile">
     <div class="px-4 py-3 flex flex-col">
-      {navLinks.map((link) => (
+      {groups.map((g) => (
         <>
-          <a
-            href={link.href}
-            data-i18n={link.i18n}
-            class={`px-3 py-2.5 rounded-lg text-sm font-medium ${
-              isActive(link.href)
-                ? 'text-gray-900 bg-gray-100 dark:text-white dark:bg-gray-800'
-                : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
-            }`}
-          >
-            {link.label}
-          </a>
-          {link.href === '/tools' && (
-            <div class="flex flex-col mb-1">
-              <p class="px-3 pt-2 pb-0.5 pl-6 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500">PNG</p>
-              {pngTools.map((tool) => (
-                <a href={tool.href} class="px-3 py-2 pl-6 rounded-lg text-[0.83rem] text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
-                  {tool.label}
-                </a>
-              ))}
-              <p class="px-3 pt-2 pb-0.5 pl-6 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500">Image</p>
-              {imageTools.map((tool) => (
-                <a href={tool.href} class="px-3 py-2 pl-6 rounded-lg text-[0.83rem] text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
-                  {tool.label}
-                </a>
-              ))}
-            </div>
-          )}
+          <p class="px-3 pt-2.5 pb-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500">{g.label}</p>
+          {g.tools.map((tool) => (
+            <a href={tool.href} class="px-3 py-2 pl-6 rounded-lg text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
+              {tool.label}
+            </a>
+          ))}
         </>
       ))}
+      <p class="px-3 pt-2.5 pb-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500">Convert</p>
+      <a href="/tools/image-converter" class="px-3 py-2 pl-6 rounded-lg text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">Image Converter</a>
     </div>
   </nav>
 
