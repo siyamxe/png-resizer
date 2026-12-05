@@ -2,7 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
-import Faq from '../../components/Faq.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
@@ -17,9 +16,8 @@ import Compressor from '../../components/Compressor.astro';
 
     <Compressor presetFormat="png" />
 
-    <HowTo title="How to Compress a PNG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Move the <strong>quality</strong> slider and watch each file size update live.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
+    <HowTo variant="compress" title="How to Compress a PNG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Move the <strong>quality</strong> slider and watch each file size update live.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
-    <Faq items={[{ q: "Will compression change my PNG's dimensions?", a: "No — compression keeps the pixel dimensions and only reduces the file size. Set a max width or height as well if you want both."}, { q: "Why did my PNG barely shrink?", a: "It was probably already well optimized, or it is a photograph — photos compress poorly as PNG. The tool keeps your original and tells you when the original is smaller."}, { q: "Is PNG compression lossless?", a: "At quality 100, yes. Lower quality trims the color palette, which shrinks flat-color graphics hard while edges stay sharp."}, { q: "Are my images uploaded to a server?", a: "No. Everything happens locally in your browser — your files never leave your device, so there is nothing to store, share or leak."}]} />
 
   </div>
 </Layout>

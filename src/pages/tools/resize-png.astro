@@ -2,7 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
-import Faq from '../../components/Faq.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
@@ -17,9 +16,8 @@ import Compressor from '../../components/Compressor.astro';
 
     <Compressor presetFormat="png" presetMaxDim={1920} />
 
-    <HowTo title="How to Resize a PNG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your PNGs into the box.", "Pick a <strong>target size</strong> from the Max width / height dropdown — results update instantly.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
+    <HowTo variant="resize" title="How to Resize a PNG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your PNGs into the box.", "Pick a <strong>target size</strong> from the Max width / height dropdown — results update instantly.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
-    <Faq items={[{ q: "How do I resize a PNG to an exact size?", a: "This page caps the longest side with the Max width / height dropdown. For exact width and height in pixels, use the Image Resizer tool instead."}, { q: "Will resizing stretch my PNG?", a: "No. The cap applies proportionally — the longest side hits the limit and the other side scales to match, so the image is never distorted."}, { q: "Does resizing keep transparency?", a: "Yes. Transparency is preserved end to end; nothing is flattened onto a white background."}, { q: "Are my images uploaded to a server?", a: "No. Everything happens locally in your browser — your files never leave your device, so there is nothing to store, share or leak."}]} />
 
   </div>
 </Layout>

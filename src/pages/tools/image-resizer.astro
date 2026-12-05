@@ -2,7 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
-import Faq from '../../components/Faq.astro';
 import ImageResizer from '../../components/ImageResizer.astro';
 ---
 
@@ -17,9 +16,8 @@ import ImageResizer from '../../components/ImageResizer.astro';
 
     <ImageResizer />
 
-    <HowTo title="How to Resize an Image?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Enter a <strong>target size</strong> in pixels, or pick a scale like 50%.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
+    <HowTo variant="resize" title="How to Resize an Image?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Enter a <strong>target size</strong> in pixels, or pick a scale like 50%.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
-    <Faq items={[{ q: "How do I resize to exact pixels?", a: "Type the width, the height, or both. With Keep aspect ratio on, one dimension is enough — the other follows automatically."}, { q: "What does the percentage scale do?", a: "It scales every image by the same proportion — at 50%, each file keeps its own aspect ratio and relative size, so mixed batches need no per-file maths."}, { q: "Which output format should I pick?", a: "PNG for transparency and sharp graphics, JPG for photos and maximum compatibility, WebP for the smallest web files."}, { q: "Are my images uploaded to a server?", a: "No. Everything happens locally in your browser — your files never leave your device, so there is nothing to store, share or leak."}]} />
 
   </div>
 </Layout>

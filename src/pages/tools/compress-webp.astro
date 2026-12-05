@@ -2,7 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
-import Faq from '../../components/Faq.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
@@ -17,9 +16,8 @@ import Compressor from '../../components/Compressor.astro';
 
     <Compressor presetFormat="webp" />
 
-    <HowTo title="How to Compress a WebP?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Move the <strong>quality</strong> slider and watch each file size update live.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
+    <HowTo variant="compress" title="How to Compress a WebP?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Move the <strong>quality</strong> slider and watch each file size update live.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
-    <Faq items={[{ q: "Is WebP smaller than JPG?", a: "Usually, yes — WebP photos are typically 25–35% smaller than JPG at the same visible quality, and it supports transparency too."}, { q: "Do all browsers support WebP?", a: "All modern browsers do — Chrome, Edge, Firefox, Safari and mobile browsers. Only very old browsers lack support."}, { q: "Can WebP be lossless?", a: "Yes. At quality 100 this tool encodes WebP losslessly; lower settings are lossy and much smaller."}, { q: "Are my images uploaded to a server?", a: "No. Everything happens locally in your browser — your files never leave your device, so there is nothing to store, share or leak."}]} />
 
   </div>
 </Layout>
