@@ -1,22 +1,28 @@
 ---
 /**
- * Faq — plain stacked Q&A at the bottom of every tool page. Short factual
- * answers, all visible (no accordion), hairline dividers.
+ * Faq — clean accordion at the bottom of a page: centered heading, one-line
+ * sub, numbered questions with a chevron, hairline dividers. Native
+ * <details>, so it works with no JavaScript.
  */
 interface Props {
   items: { q: string; a: string }[];
+  sub?: string;
 }
-const { items } = Astro.props;
+const { items, sub } = Astro.props;
 ---
 
-<section class="mt-24 max-w-3xl">
-  <h2 class="text-2xl font-bold tracking-tight mb-2">Frequently Asked Questions</h2>
-  <div class="divide-y divide-gray-200 dark:divide-gray-800">
-    {items.map((it) => (
-      <div class="py-5">
-        <h3 class="font-semibold mb-1.5">{it.q}</h3>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">{it.a}</p>
-      </div>
+<section class="mt-24 max-w-3xl mx-auto">
+  <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-center">Frequently Asked Questions</h2>
+  {sub && <p class="text-center text-gray-500 dark:text-gray-400 mt-3">{sub}</p>}
+  <div class="divide-y divide-gray-200 dark:divide-gray-800 mt-10">
+    {items.map((it, i) => (
+      <details class="faq-item group">
+        <summary class="flex items-center justify-between gap-4 py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+          <span class="font-semibold text-[1.05rem]">{i + 1}. {it.q}</span>
+          <svg class="shrink-0 text-gray-400 transition-transform duration-200 group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed pb-6 pr-8">{it.a}</p>
+      </details>
     ))}
   </div>
 </section>
