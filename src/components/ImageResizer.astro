@@ -8,7 +8,6 @@
  * Compressor). Labels are English-only for v1 (no i18n keys exist for it).
  */
 const formatButtons = [
-  { fmt: 'auto', label: 'Original' },
   { fmt: 'image/png', label: 'PNG' },
   { fmt: 'image/jpeg', label: 'JPG' },
   { fmt: 'image/webp', label: 'WebP' },
@@ -66,7 +65,7 @@ const formatButtons = [
       <span class="block text-sm font-semibold mb-2.5">Output format</span>
       <div class="seg" id="rz-formatSeg" role="group" aria-label="Output format">
         {formatButtons.map((b) => (
-          <button type="button" data-fmt={b.fmt} class={b.fmt === 'auto' ? 'active' : undefined}>{b.label}</button>
+          <button type="button" data-fmt={b.fmt} class={b.fmt === 'image/png' ? 'active' : undefined}>{b.label}</button>
         ))}
       </div>
 
@@ -174,7 +173,7 @@ const formatButtons = [
     /* scalePct > 0 means the last sizing choice was a percentage preset:
        targets are then computed per file from its own dimensions. Manual
        W/H edits clear it and switch to pixel mode. */
-    var settings = { width: 0, height: 0, lock: true, scalePct: 0, format: "auto" };
+    var settings = { width: 0, height: 0, lock: true, scalePct: 0, format: "image/png" };
     var items = [];
     var uid = 0;
     var reprocessTimer = null;

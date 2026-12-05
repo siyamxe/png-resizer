@@ -37,12 +37,7 @@ const formatToggle = [
   { fmt: 'image/jpeg', label: 'JPG' },
   { fmt: 'image/webp', label: 'WebP' },
 ];
-const formatMore = [
-  { fmt: 'auto', label: 'Auto — keep original', i18n: 'fmtAuto' },
-  { fmt: 'image/avif', label: 'AVIF' },
-  { fmt: 'image/bmp', label: 'BMP' },
-  { fmt: 'image/x-icon', label: 'ICO — favicon' },
-];
+const formatMore = [];
 ---
 
 <div class="drag-veil" id="dragVeil" data-i18n="veil">Drop images to compress</div>
@@ -86,18 +81,10 @@ const formatMore = [
     </div>
     <div>
       <span class="block text-sm font-semibold mb-2.5" data-i18n="setFormat">Output format</span>
-      <div class="flex gap-2">
-        <div class="seg flex-1" id="formatSeg" role="group" aria-label="Output format">
-          {formatToggle.map((b) => (
-            <button type="button" data-fmt={b.fmt} class={initialFormat === b.fmt ? 'active' : undefined}>{b.label}</button>
-          ))}
-        </div>
-        <select id="formatMore" class="w-[6.8rem] shrink-0 px-3 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.92rem] font-medium" aria-label="More output formats">
-          <option value="" selected={formatMore.every((o) => o.fmt !== initialFormat)}>More</option>
-          {formatMore.map((o) => (
-            <option value={o.fmt} selected={initialFormat === o.fmt} data-i18n={o.i18n}>{o.label}</option>
-          ))}
-        </select>
+      <div class="seg" id="formatSeg" role="group" aria-label="Output format">
+        {formatToggle.map((b) => (
+          <button type="button" data-fmt={b.fmt} class={initialFormat === b.fmt ? 'active' : undefined}>{b.label}</button>
+        ))}
       </div>
 
     </div>
@@ -252,7 +239,7 @@ const formatMore = [
 var $ = function (id) { return document.getElementById(id); };
         var dropzone = $("dropzone"), fileInput = $("fileInput"), fileList = $("fileList"),
             results = $("results"), qualityInput = $("quality"), qualityVal = $("qualityVal"),
-            formatSeg = $("formatSeg"), formatMore = $("formatMore"), formatNote = $("formatNote"), maxDimSel = $("maxDim"),
+            formatSeg = $("formatSeg"), formatNote = $("formatNote"), maxDimSel = $("maxDim"),
             toast = $("toast"), dragVeil = $("dragVeil");
 
         var settings = { quality: 80, format: (document.getElementById("tool") && document.getElementById("tool").getAttribute("data-preset-format")) || "auto", maxDim: parseInt((document.getElementById("tool") && document.getElementById("tool").getAttribute("data-preset-maxdim")) || "0", 10) || 0, customW: 0, customH: 0 };
@@ -678,13 +665,9 @@ var $ = function (id) { return document.getElementById(id); };
 
         function setFormat(fmt) {
           settings.format = fmt;
-          var inToggle = false;
           formatSeg.querySelectorAll("button").forEach(function (b) {
-            var on = b.getAttribute("data-fmt") === fmt;
-            if (on) inToggle = true;
-            b.classList.toggle("active", on);
+            b.classList.toggle("active", b.getAttribute("data-fmt") === fmt);
           });
-          formatMore.value = inToggle ? "" : fmt;
           scheduleRecompress();
         }
 
@@ -692,10 +675,6 @@ var $ = function (id) { return document.getElementById(id); };
           var btn = e.target.closest("button");
           if (!btn) return;
           setFormat(btn.getAttribute("data-fmt"));
-        });
-
-        formatMore.addEventListener("change", function () {
-          if (formatMore.value) setFormat(formatMore.value);
         });
 
         maxDimSel.addEventListener("change", function () {
