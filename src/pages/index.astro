@@ -28,7 +28,6 @@ const webAppJsonLd = {
 
     <Compressor />
 
-    <Benefits />
 
     <!-- All tools -->
     <nav class="flex items-center justify-center py-2" aria-label="Tools">
@@ -37,41 +36,9 @@ const webAppJsonLd = {
 
     <HowTo title="How to Resize a PNG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your PNGs into the box.", "Set the <strong>max size</strong> and quality — every result updates instantly.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
 
-    <!-- How it works / why -->
-    <section class="max-w-3xl mx-auto py-16">
-      <h2 class="text-3xl font-bold tracking-tight mb-4">How it works</h2>
-      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-        Most online PNG tools upload your files to a server, queue them, and hand back a
-        smaller file — sometimes with a watermark or a daily cap. This one skips the server
-        entirely. Your browser already knows how to decode and encode PNG, so the whole
-        job — resize, palette trim, re-encode — happens on your own device, instantly.
-      </p>
-      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-10">
-        That design is why there is nothing to sign up for and nothing to pay: there is no
-        server bill to cover. It is also why the tool is private by construction, not just
-        by policy — your PNGs technically cannot be seen, kept or shared.
-      </p>
+    <div class="pb-20">
+      <Benefits />
+    </div>
 
-
-      <h2 class="text-3xl font-bold tracking-tight mt-16 mb-4">Why do PNGs get so big?</h2>
-      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-        PNG is lossless — it stores every pixel exactly. That is perfect for screenshots,
-        logos and graphics with transparency, and heavy everywhere else: a single 4K
-        screenshot or an exported design can run to several megabytes, most of it pixels
-        nobody will ever see at the size the image is actually displayed.
-      </p>
-      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-        Two levers fix it. Resizing to the dimensions you actually need is the big one —
-        halving the width quarters the pixels. Palette trim is the second: below quality
-        100 the tool reduces the color palette, which shrinks flat-color graphics hard
-        while edges stay sharp and transparency stays intact.
-      </p>
-      <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-        Need the right settings for a specific job — a website graphic, an app icon, a
-        100 KB form upload? The <a class="font-medium text-gray-900 dark:text-gray-100 underline decoration-gray-300 dark:decoration-gray-600 underline-offset-4 hover:decoration-gray-900 dark:hover:decoration-gray-100 transition-colors" href="/guide">Guide</a>
-        has recommended settings for each, and the <a class="font-medium text-gray-900 dark:text-gray-100 underline decoration-gray-300 dark:decoration-gray-600 underline-offset-4 hover:decoration-gray-900 dark:hover:decoration-gray-100 transition-colors" href="/faq">FAQ</a>
-        answers the common questions.
-      </p>
-    </section>
   </div>
 </Layout>
