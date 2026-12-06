@@ -144,6 +144,7 @@ const langOptions = [
       if (!sel) return;
       sel.addEventListener('change', function () {
         var v = sel.value;
+        try { localStorage.setItem('lang', v); } catch (e) {}
         var alts = null;
         try { alts = JSON.parse(sel.getAttribute('data-picker-alternates') || 'null'); } catch (e) {}
         if (alts && alts[v]) { window.location.href = alts[v]; return; }
