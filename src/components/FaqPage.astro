@@ -1,0 +1,33 @@
+---
+/**
+ * FaqPage, the shared shell for localized /faq/ pages. Mirrors
+ * src/pages/faq.astro exactly, with copy from the locale content module.
+ */
+import Layout from '../layouts/Layout.astro';
+import Faq from './Faq.astro';
+import { alternatesFor, type Locale } from '../i18n/dict';
+import { getContent } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const content = getContent(locale)!;
+const faqPage = content.faqPage!;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqPage.items.map((it) => ({
+    '@type': 'Question',
+    name: it.q,
+    acceptedAnswer: { '@type': 'Answer', text: it.a },
+  })),
+};
+---
+
+<Layout title={faqPage.metaTitle} description={faqPage.metaDesc} locale={locale} alternates={alternatesFor('/faq')}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <Faq asPageTitle heading={content.chrome.faqHeading} sub={faqPage.sub} items={faqPage.items} />
+  </div>
+</Layout>

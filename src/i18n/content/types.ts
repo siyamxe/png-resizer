@@ -90,6 +90,109 @@ export interface ChromeContent {
   benefits: BenefitItem[];
 }
 
+export interface GuideStep {
+  n: string;
+  t: string;
+  p: string;
+}
+
+export interface GuideRec {
+  t: string;
+  p: string;
+}
+
+export interface GuideContent {
+  metaTitle: string;
+  metaDesc: string;
+  h1: string;
+  lede: string;
+  steps: GuideStep[];
+  recTitle: string;
+  recs: GuideRec[];
+  lossyTitle: string;
+  lossyP1: string;
+  lossyP2: string;
+  limitTitle: string;
+  limitP: string;
+  guideCta: string;
+  dimTitle: string;
+  dimP1: string;
+  dimP2: string;
+}
+
+export interface FaqPageContent {
+  metaTitle: string;
+  metaDesc: string;
+  sub: string;
+  items: FaqItem[];
+}
+
+export interface AboutContent {
+  metaTitle: string;
+  metaDesc: string;
+  h1: string;
+  intro: string;
+  bodyP1: string;
+  bodyP2: string;
+  privacyTitle: string;
+  privacyText: string;
+  termsTitle: string;
+  termsText: string;
+}
+
+export interface FormatEntry {
+  name: string;
+  sub: string;
+  p: string;
+  btn: string;
+}
+
+export interface FormatsContent {
+  metaTitle: string;
+  metaDesc: string;
+  h1: string;
+  lede: string;
+  formats: FormatEntry[];
+  gifTitle: string;
+  gifP: string;
+}
+
+export interface ContactContent {
+  metaTitle: string;
+  metaDesc: string;
+  h1: string;
+  lede: string;
+  body: string;
+  emailBtn: string;
+  githubBtn: string;
+  note: string;
+}
+
+export interface PrivacyPoint {
+  h: string;
+  html: string;
+}
+
+export interface PrivacyContent {
+  metaTitle: string;
+  metaDesc: string;
+  h1: string;
+  lede: string;
+  points: PrivacyPoint[];
+  storedTitle: string;
+  storedP: string;
+  prefsTitle: string;
+  prefsP: string;
+}
+
+export interface TermsContent {
+  metaTitle: string;
+  metaDesc: string;
+  h1: string;
+  terms: string[];
+  note: string;
+}
+
 export interface LocaleContent {
   chrome: ChromeContent;
   home: HomeContent;
@@ -102,6 +205,14 @@ export interface LocaleContent {
     compressJpeg: ToolContent;
     compressWebp: ToolContent;
   };
+  /** Phase 2 content pages. Optional until every locale has them. */
+  guide?: GuideContent;
+  faqPage?: FaqPageContent;
+  about?: AboutContent;
+  formats?: FormatsContent;
+  contact?: ContactContent;
+  privacy?: PrivacyContent;
+  terms?: TermsContent;
 }
 
 /** English chrome strings, identical to the original hardcoded markup. */

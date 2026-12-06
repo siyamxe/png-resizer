@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { alternatesFor } from '../i18n/dict';
 import Faq from '../components/Faq.astro';
 ---
 
-<Layout title="FAQ, Resize PNG Questions, Answered" description="Need help? A quick guide to answering your PNG resizing questions: bulk resizing, quality, privacy, downloads, formats and more.">
+<Layout alternates={alternatesFor('/faq')} title="FAQ, Resize PNG Questions, Answered" description="Need help? A quick guide to answering your PNG resizing questions: bulk resizing, quality, privacy, downloads, formats and more.">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
     <Faq asPageTitle sub="Need help? Here's a quick guide to answering your PNG resizing questions." items={[
     { q: "Can I resize multiple PNG images at once?", a: "Yes. Switch the tool to Bulk mode, drop the whole batch, and every image is processed together, download them one by one or all as a single ZIP." },

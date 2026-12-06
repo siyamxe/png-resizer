@@ -1,8 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { alternatesFor } from '../i18n/dict';
 ---
 
-<Layout title="Contact, Resize PNG" description="Contact Resize PNG: report a PNG the tool handles badly or request a setting your workflow needs.">
+<Layout alternates={alternatesFor('/contact')} title="Contact, Resize PNG" description="Contact Resize PNG: report a PNG the tool handles badly or request a setting your workflow needs.">
   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
     <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
       <a href="/" class="hover:text-gray-600 dark:hover:text-gray-200">Home</a>

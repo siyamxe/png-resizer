@@ -1,0 +1,37 @@
+---
+/**
+ * AboutPage, the shared shell for localized About pages. Mirrors
+ * src/pages/about.astro exactly, with copy from the locale content module.
+ */
+import Layout from '../layouts/Layout.astro';
+import { alternatesFor, localePath, type Locale } from '../i18n/dict';
+import { getContent } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const about = getContent(locale)!.about!;
+---
+
+<Layout title={about.metaTitle} description={about.metaDesc} locale={locale} alternates={alternatesFor('/about')}>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-6">{about.h1}</h1>
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">{about.intro}</p>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">{about.bodyP1}</p>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed">{about.bodyP2}</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4 mt-4">
+      <a href={localePath(locale, '/privacy-policy')} class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+        <h2 class="font-semibold text-lg mb-1.5">{about.privacyTitle}</h2>
+        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{about.privacyText}</p>
+      </a>
+      <a href={localePath(locale, '/terms')} class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+        <h2 class="font-semibold text-lg mb-1.5">{about.termsTitle}</h2>
+        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{about.termsText}</p>
+      </a>
+    </div>
+  </div>
+</Layout>

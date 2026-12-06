@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { alternatesFor } from '../i18n/dict';
 
 const formats = [
   {
@@ -20,7 +21,7 @@ const formats = [
 ];
 ---
 
-<Layout title="Formats, PNG vs JPEG vs WebP, Which Should You Use?" description="PNG, JPEG and WebP compared: which format for graphics, photos and the web, and how each one resizes and compresses.">
+<Layout alternates={alternatesFor('/formats')} title="Formats, PNG vs JPEG vs WebP, Which Should You Use?" description="PNG, JPEG and WebP compared: which format for graphics, photos and the web, and how each one resizes and compresses.">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3" data-i18n="formatsTitle">Formats</h1>
     <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-12" data-i18n="formatsLede">Format matters as much as the quality slider. Pick by the job, not by habit.</p>

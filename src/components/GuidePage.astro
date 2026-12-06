@@ -1,0 +1,62 @@
+---
+/**
+ * GuidePage, the shared shell for localized Guide pages. Mirrors
+ * src/pages/guide.astro exactly, with copy from the locale content module.
+ */
+import Layout from '../layouts/Layout.astro';
+import { alternatesFor, localePath, type Locale } from '../i18n/dict';
+import { getContent } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const guide = getContent(locale)!.guide!;
+---
+
+<Layout title={guide.metaTitle} description={guide.metaDesc} locale={locale} alternates={alternatesFor('/guide')}>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">{guide.h1}</h1>
+    <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-12">{guide.lede}</p>
+
+    <div class="space-y-4 mb-14">
+      {guide.steps.map((s) => (
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8 flex gap-5">
+          <span class="font-mono text-gray-400 font-semibold pt-0.5">{s.n}</span>
+          <div>
+            <h2 class="font-semibold text-lg mb-1.5">{s.t}</h2>
+            <p class="text-gray-600 dark:text-gray-300 leading-relaxed" set:html={s.p} />
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="text-2xl font-bold tracking-tight mb-5">{guide.recTitle}</h2>
+    <div class="space-y-4 mb-14">
+      {guide.recs.map((r) => (
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+          <h3 class="font-semibold mb-1.5">{r.t}</h3>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">{r.p}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8 mb-4">
+      <h2 class="font-semibold text-xl mb-3">{guide.lossyTitle}</h2>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4" set:html={guide.lossyP1} />
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed" set:html={guide.lossyP2} />
+    </div>
+
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <h2 class="font-semibold text-xl mb-3">{guide.limitTitle}</h2>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">{guide.limitP}</p>
+      <a class="inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium bg-[#0f7ab8] text-white hover:bg-[#0a5f8f] dark:bg-[#2ba9e6] dark:text-white dark:hover:bg-[#43b6e8] shadow-[0_1px_3px_rgba(0,55,112,0.30)] transition-colors" href={localePath(locale, '/')}>{guide.guideCta}</a>
+    </div>
+
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8 mt-4">
+      <h2 class="font-semibold text-xl mb-3">{guide.dimTitle}</h2>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">{guide.dimP1}</p>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed">{guide.dimP2}</p>
+    </div>
+  </div>
+</Layout>

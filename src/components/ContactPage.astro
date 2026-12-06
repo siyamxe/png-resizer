@@ -1,0 +1,49 @@
+---
+/**
+ * ContactPage, the shared shell for localized Contact pages. Mirrors
+ * src/pages/contact.astro exactly, with copy from the locale content module.
+ */
+import Layout from '../layouts/Layout.astro';
+import { alternatesFor, localePath, type Locale } from '../i18n/dict';
+import { getContent } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const contact = getContent(locale)!.contact!;
+---
+
+<Layout title={contact.metaTitle} description={contact.metaDesc} locale={locale} alternates={alternatesFor('/contact')}>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+      <a href={localePath(locale, '/')} class="hover:text-gray-600 dark:hover:text-gray-200">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-600 dark:text-gray-300">{contact.h1}</span>
+    </nav>
+
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">{contact.h1}</h1>
+    <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-12">{contact.lede}</p>
+
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">{contact.body}</p>
+      <div class="flex flex-wrap gap-3">
+        <a
+          class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium bg-[#0f7ab8] text-white hover:bg-[#0a5f8f] dark:bg-[#2ba9e6] dark:text-white dark:hover:bg-[#43b6e8] shadow-[0_1px_3px_rgba(0,55,112,0.30)] transition-colors"
+          href="mailto:hello@resizepngonline.com"
+        >
+          {contact.emailBtn}
+        </a>
+        <a
+          class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+          href="https://github.com/siyamxe/png-resizer/issues"
+          target="_blank"
+          rel="noopener"
+        >
+          {contact.githubBtn}
+        </a>
+      </div>
+      <p class="text-sm text-gray-400 leading-relaxed mt-6">{contact.note}</p>
+    </div>
+  </div>
+</Layout>

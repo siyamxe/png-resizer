@@ -1,0 +1,39 @@
+---
+/**
+ * TermsPage, the shared shell for localized Terms of Use pages. Mirrors
+ * src/pages/terms.astro exactly, with copy from the locale content module.
+ */
+import Layout from '../layouts/Layout.astro';
+import { alternatesFor, localePath, type Locale } from '../i18n/dict';
+import { getContent } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const terms = getContent(locale)!.terms!;
+---
+
+<Layout title={terms.metaTitle} description={terms.metaDesc} locale={locale} alternates={alternatesFor('/terms')}>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+      <a href={localePath(locale, '/')} class="hover:text-gray-600 dark:hover:text-gray-200">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-600 dark:text-gray-300">{terms.h1}</span>
+    </nav>
+
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-12">{terms.h1}</h1>
+
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+      <ul class="space-y-4">
+        {terms.terms.map((term) => (
+          <li class="flex gap-3 text-gray-600 dark:text-gray-300 leading-relaxed">
+            <svg class="text-emerald-600 shrink-0 mt-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>{term}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-6">{terms.note}</p>
+    </div>
+  </div>
+</Layout>

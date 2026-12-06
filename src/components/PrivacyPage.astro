@@ -1,0 +1,46 @@
+---
+/**
+ * PrivacyPage, the shared shell for localized Privacy Policy pages. Mirrors
+ * src/pages/privacy-policy.astro exactly, with copy from the locale content
+ * module.
+ */
+import Layout from '../layouts/Layout.astro';
+import { alternatesFor, localePath, type Locale } from '../i18n/dict';
+import { getContent } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const privacy = getContent(locale)!.privacy!;
+---
+
+<Layout title={privacy.metaTitle} description={privacy.metaDesc} locale={locale} alternates={alternatesFor('/privacy-policy')}>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+      <a href={localePath(locale, '/')} class="hover:text-gray-600 dark:hover:text-gray-200">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-600 dark:text-gray-300">{privacy.h1}</span>
+    </nav>
+
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">{privacy.h1}</h1>
+    <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-12">{privacy.lede}</p>
+
+    <div class="space-y-4">
+      {privacy.points.map((pt) => (
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+          <h2 class="font-semibold text-lg mb-2">{pt.h}</h2>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed" set:html={pt.html} />
+        </div>
+      ))}
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-lg mb-2">{privacy.storedTitle}</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">{privacy.storedP}</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
+        <h2 class="font-semibold text-lg mb-2">{privacy.prefsTitle}</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">{privacy.prefsP}</p>
+      </div>
+    </div>
+  </div>
+</Layout>

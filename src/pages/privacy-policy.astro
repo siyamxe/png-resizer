@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { alternatesFor } from '../i18n/dict';
 
 const points = [
   { h: 'No uploads', html: '<strong>No uploads.</strong> Your images are processed locally on your device and are never sent to, or stored on, any server.', key: 'priv1' },
@@ -9,7 +10,7 @@ const points = [
 ];
 ---
 
-<Layout title="Privacy Policy, Resize PNG" description="Resize PNG privacy policy: your PNGs are processed locally on your device and never uploaded, stored or tracked.">
+<Layout alternates={alternatesFor('/privacy-policy')} title="Privacy Policy, Resize PNG" description="Resize PNG privacy policy: your PNGs are processed locally on your device and never uploaded, stored or tracked.">
   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
     <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
       <a href="/" class="hover:text-gray-600 dark:hover:text-gray-200">Home</a>
