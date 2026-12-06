@@ -3,7 +3,7 @@ const currentPath = Astro.url.pathname;
 
 const resizeTools = [
   { href: '/tools/resize-png', label: 'Resize PNG' },
-  { href: '/tools/image-resizer', label: 'Image Resizer' },
+  { href: '/tools/image-resizer', label: 'Resize Image' },
 ];
 const compressTools = [
   { href: '/tools/compress-png', label: 'Compress PNG' },
@@ -41,7 +41,7 @@ const convertActive = currentPath.startsWith('/tools/image-converter');
               }`}
             >
               {g.label}
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <svg class="transition-transform duration-300 ease-out group-hover:rotate-180" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </a>
             <div class="absolute left-0 top-full pt-3 hidden group-hover:block group-focus-within:block z-50">
               <div class="w-56 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xl shadow-gray-900/5 p-2">
