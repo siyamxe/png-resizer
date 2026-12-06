@@ -1,57 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: "Is it really free and unlimited?", acceptedAnswer: { '@type': 'Answer', text: "Yes. Compression happens on your device instead of a server, so there are no accounts, no daily caps, no watermarks and no pro tier." } },
-    { '@type': 'Question', name: "What quality setting should I use?", acceptedAnswer: { '@type': 'Answer', text: "80 for almost everything \u2014 visually indistinguishable from the original in most photos, at a fraction of the size. Use 90\u201395 for print or further editing, and 50\u201365 when file size is all that matters." } },
-    { '@type': 'Question', name: "How do I compress an image to 100 KB or 200 KB?", acceptedAnswer: { '@type': 'Answer', text: "Add the image, lower the quality slider and watch the output size update live until it drops under your target. If needed, also set Max width / height to 1280 px \u2014 resizing cuts size fastest. See the Guide." } },
-    { '@type': 'Question', name: "Why did one of my images barely shrink?", acceptedAnswer: { '@type': 'Answer', text: "Some files are already well-optimized. When that happens the tool keeps your original untouched and says so, rather than handing you a larger, worse copy. Converting to WebP or lowering the max dimensions will still cut it down." } },
-    { '@type': 'Question', name: "Does compressing reduce quality?", acceptedAnswer: { '@type': 'Answer', text: "Lossy compression discards some data \u2014 but at quality 80 the difference is invisible on screen for most photos. Every result has a before/after comparison slider so you can judge with your own eyes before downloading." } },
-    { '@type': 'Question', name: "Is any metadata kept?", acceptedAnswer: { '@type': 'Answer', text: "No. Reencoding discards all EXIF data \u2014 GPS coordinates, camera model and timestamps are gone from the output. Note that this also removes copyright/credit fields if you relied on them." } },
-    { '@type': 'Question', name: "What happens to animated GIFs and SVGs?", acceptedAnswer: { '@type': 'Answer', text: "They pass through unchanged \u2014 canvas compression would destroy them. Everything else (JPEG, PNG, WebP, AVIF, BMP) is fully compressed or converted." } },
-  ],
-};
+import Faq from '../components/Faq.astro';
 ---
 
-<Layout title="FAQ, PNG Resizer Questions, Answered" description="Is it free? Which quality setting? How do I hit 100 KB? What happens to EXIF, GIFs and SVGs? Short answers, no fine print.">
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqJsonLd)} />
-
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3" data-i18n="faqTitle">FAQ</h1>
-    <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-12" data-i18n="faqLede">Short answers, no fine print.</p>
-
-    <div class="space-y-3">
-      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
-        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq1Q">Is it really free and unlimited?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">-</span></summary>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq1A">Yes. Compression happens on your device instead of a server, so there are no accounts, no daily caps, no watermarks and no pro tier.</p>
-      </details>
-      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
-        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq2Q">What quality setting should I use?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">-</span></summary>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq2A">80 for almost everything, visually indistinguishable from the original in most photos, at a fraction of the size. Use 90-95 for print or further editing, and 50-65 when file size is all that matters.</p>
-      </details>
-      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
-        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq3Q">How do I compress an image to 100 KB or 200 KB?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">-</span></summary>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq3A">Add the image, lower the quality slider and watch the output size update live until it drops under your target. If needed, also set Max width / height to 1280 px · resizing cuts size fastest. See the Guide.</p>
-      </details>
-      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
-        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq4Q">Why did one of my images barely shrink?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">-</span></summary>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq4A">Some files are already well-optimized. When that happens the tool keeps your original untouched and says so, rather than handing you a larger, worse copy. Converting to WebP or lowering the max dimensions will still cut it down.</p>
-      </details>
-      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
-        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq5Q">Does compressing reduce quality?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">-</span></summary>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq5A">Lossy compression discards some data, but at quality 80 the difference is invisible on screen for most photos. Every result has a before/after comparison slider so you can judge with your own eyes before downloading.</p>
-      </details>
-      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
-        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq6Q">Is any metadata kept?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">-</span></summary>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq6A">No. Reencoding discards all EXIF data, GPS coordinates, camera model and timestamps are gone from the output. Note that this also removes copyright/credit fields if you relied on them.</p>
-      </details>
-      <details class="group bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 px-6 sm:px-8 py-5">
-        <summary class="font-medium cursor-pointer list-none flex justify-between items-center gap-3" data-i18n="faq7Q">What happens to animated GIFs and SVGs?<span class="text-gray-400 text-xl font-light shrink-0 group-open:hidden">+</span><span class="text-gray-400 text-xl font-light shrink-0 hidden group-open:block">-</span></summary>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-3" data-i18n="faq7A">They pass through unchanged, canvas compression would destroy them. Everything else (JPEG, PNG, WebP, AVIF, BMP) is fully compressed or converted.</p>
-      </details>
-    </div>
+<Layout title="FAQ, PNG Resizer Questions, Answered" description="Need help? A quick guide to answering your PNG resizing questions: bulk resizing, quality, privacy, downloads, formats and more.">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <Faq sub="Need help? Here's a quick guide to answering your PNG resizing questions." items={[
+    { q: "Can I resize multiple PNG images at once?", a: "Yes. Switch the tool to Bulk mode, drop the whole batch, and every image is processed together, download them one by one or all as a single ZIP." },
+    { q: "Can I resize PNG images without losing quality?", a: "Yes. The resize keeps every edge and the full transparency. PNG output at quality 100 is lossless; below that, the tool trims the color palette, which is invisible on most graphics." },
+    { q: "How can I resize a PNG image using your tool?", a: "Drop your PNG into the box (or click Select files), set the max size and quality, results update instantly, then click Download on any file." },
+    { q: "Can I resize a PNG image to specific dimensions?", a: "Here you cap the longest side with the Max width / height dropdown. For an exact width and height in pixels, use the Image Resizer tool, it takes both numbers directly." },
+    { q: "Is my privacy protected while using the PNG Resizer tool?", a: "Completely. Nothing is uploaded: the resize happens locally in your browser, so your images never leave your device." },
+    { q: "Can I use the PNG Resizer tool on mobile devices?", a: "Yes, it works in any modern browser on phone, tablet or desktop, Windows, Mac, Linux and Android, with nothing to install." },
+    { q: "Is the PNG Resizer tool free to use?", a: "Yes, completely free, with no sign up and no daily limit." },
+    { q: "How can I download the resized PNG image?", a: "Each finished file gets its own Download button. In Bulk mode you can also grab everything at once with Download all as ZIP." },
+    { q: "Can I convert my resized PNG to another format?", a: "Yes. Set the output format to JPG or WebP right in this tool before downloading. For more formats, PDF, DOCX, SVG, AVIF and others, use the Image Converter tool." },
+    { q: "Is this resizer suitable for beginners?", a: "Yes. There is nothing to learn: drop a file, pick a size, download. No account, no software, no settings you can break." },
+    { q: "Does your resizer add a watermark to images?", a: "No. Never. The file you download is exactly the image you resized, with nothing added." },
+    { q: "Can I resize multiple images simultaneously with this PNG resizer tool?", a: "Yes. Switch the tool to Bulk mode and drop the whole batch at once: every image is processed together, and you can download them one by one or all as a single ZIP." },
+    { q: "What additional free image tools do you offer?", a: "Image Resizer for exact pixel dimensions, Compress PNG, JPG and WebP for smaller files without resizing, and Image Converter for 11 output formats. All of them are free and run in your browser." },
+    { q: "Can I resize PNG images on Linux, Mac OS, or Android?", a: "Yes. The tool runs in any modern browser, so it works on Linux, Mac OS and Android, as well as Windows and iPhone, with nothing to install." },
+    { q: "Can I make my images transparent or change its background?", a: "No. The tool preserves the transparency your PNG already has, but it cannot remove a background or make a solid background transparent." },
+    { q: "After resizing my image, how can I improve its clarity?", a: "Start from the largest original you have and keep the quality high, Near lossless (92) or 100 for PNG. Resizing smaller keeps clarity well; no tool can add back detail that a smaller image no longer has." },
+    { q: "Can I restyle or modify parts of my image?", a: "No. This is a resizing tool: it changes dimensions, format and file size only, with no filters, effects or editing of the image content." },
+    ]} />
   </div>
 </Layout>
