@@ -65,7 +65,7 @@ const formatMore = [];
   </div>
 
   <!-- Settings -->
-  <div class="border-t border-gray-100 dark:border-gray-800 px-4 sm:px-8 py-7 grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
+  <div class="border-t border-gray-100 dark:border-gray-800 px-4 sm:px-8 py-7 grid gap-8 md:grid-cols-[1.4fr_1fr_1fr] [&>*]:min-w-0">
     <div>
       <div class="flex justify-between items-baseline mb-2.5">
         <label for="quality" class="text-sm font-semibold" data-i18n="setQuality">Quality</label>
@@ -73,7 +73,7 @@ const formatMore = [];
       </div>
       <input type="range" id="quality" min="10" max="100" step="1" value="80" class="w-full accent-gray-900 dark:accent-gray-100 h-7 cursor-pointer" />
       <div class="flex justify-between text-xs text-gray-400 mt-0.5"><span data-i18n="setSmaller">Smaller file</span><span data-i18n="setSharper">Sharper image</span></div>
-      <div class="flex gap-1.5 mt-3 flex-nowrap">
+      <div class="flex flex-wrap gap-1.5 mt-3">
         <button type="button" class="preset" data-q="50" data-i18n="presetSmall">Smallest · 50</button>
         <button type="button" class="preset active" data-q="80" data-i18n="presetBalanced">Balanced · 80</button>
         <button type="button" class="preset" data-q="92" data-i18n="presetNear">Near lossless · 92</button>
