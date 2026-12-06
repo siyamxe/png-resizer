@@ -1,0 +1,12 @@
+---
+import ToolPage from '../../../components/ToolPage.astro';
+import ImageConverter from '../../../components/ImageConverter.astro';
+import { getContent } from '../../../i18n/content';
+
+const locale = 'de' as const;
+const tool = getContent(locale)!.tools.imageConverter;
+---
+
+<ToolPage locale={locale} path="/tools/image-converter" tool={tool} variant="convert">
+  <ImageConverter locale={locale} />
+</ToolPage>

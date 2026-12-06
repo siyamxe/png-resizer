@@ -1,12 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { alternatesFor } from '../../i18n/dict';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
 import ToolAbout from '../../components/ToolAbout.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
-<Layout title="Compress JPEG, Reduce JPG File Size Free, No Upload" description="Compress JPEG images free in your browser. Cut JPG file size by 40 to 70% at quality 80, resize, and strip EXIF, no uploads, no sign up.">
+<Layout title="Compress JPEG, Reduce JPG File Size Free, No Upload" description="Compress JPEG images free in your browser. Cut JPG file size by 40 to 70% at quality 80, resize, and strip EXIF, no uploads, no sign up." alternates={alternatesFor('/tools/compress-jpeg')}>
 
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "WebApplication", "name": "Compress JPEG \u00b7 Resize PNG", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Compress JPEG images free in your browser, resize and strip EXIF, no uploads."})} />
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">

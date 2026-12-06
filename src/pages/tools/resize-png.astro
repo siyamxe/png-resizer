@@ -1,12 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { alternatesFor } from '../../i18n/dict';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
 import ToolAbout from '../../components/ToolAbout.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
-<Layout title="Resize PNG, Change PNG Dimensions Online Free" description="Resize PNG images online free: change dimensions by pixels or preset sizes, Full HD, blog, thumbnail, with transparency preserved, right in your browser. No uploads, no sign up.">
+<Layout title="Resize PNG, Change PNG Dimensions Online Free" description="Resize PNG images online free: change dimensions by pixels or preset sizes, Full HD, blog, thumbnail, with transparency preserved, right in your browser. No uploads, no sign up." alternates={alternatesFor('/tools/resize-png')}>
 
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "WebApplication", "name": "Resize PNG \u00b7 Resize PNG", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Resize PNG images online free: change dimensions by pixels or preset sizes with transparency preserved, right in your browser."})} />
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">

@@ -7,12 +7,18 @@
  * so those dynamic classes are styled in the <style is:global> block below;
  * all static layout uses Tailwind.
  */
+import { t as dt, type Locale } from '../i18n/dict';
+import { CX } from '../i18n/toolui';
+
 interface Props {
   presetFormat?: 'auto' | 'jpeg' | 'png' | 'webp';
   presetMaxDim?: number;
+  locale?: Locale;
 }
 
-const { presetFormat = 'png', presetMaxDim = 0 } = Astro.props;
+const { presetFormat = 'png', presetMaxDim = 0, locale = 'en' } = Astro.props;
+const tt = (key: string) => dt(locale, key);
+const cx = CX[locale];
 
 const MIME: Record<string, string> = {
   auto: 'auto',
@@ -40,26 +46,26 @@ const formatToggle = [
 const formatMore = [];
 ---
 
-<div class="drag-veil" id="dragVeil" data-i18n="veil">Drop images to compress</div>
+<div class="drag-veil" id="dragVeil" data-i18n="veil">{tt('veil')}</div>
 
 <!-- Mode toggle: outside the tool card, top-left -->
 <div class="flex justify-start mb-3">
-  <div class="inline-flex rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-1 gap-1" role="group" aria-label="Upload mode">
-    <button type="button" id="modeSingle" class="mode-btn active">Single</button>
-    <button type="button" id="modeBulk" class="mode-btn">Bulk</button>
+  <div class="inline-flex rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-1 gap-1" role="group" aria-label={cx.uploadMode}>
+    <button type="button" id="modeSingle" class="mode-btn active">{cx.modeSingle}</button>
+    <button type="button" id="modeBulk" class="mode-btn">{cx.modeBulk}</button>
   </div>
 </div>
 
 <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-none border border-gray-200 dark:border-gray-800 overflow-hidden" id="tool" data-preset-format={initialFormat} data-preset-maxdim={presetMaxDim > 0 ? presetMaxDim : undefined}>
 
   <!-- Dropzone -->
-  <div class="m-4 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-xl bg-gray-50 dark:bg-gray-800/50 px-5 pt-14 pb-12 text-center cursor-pointer transition-colors hover:border-gray-900 dark:hover:border-gray-100 focus:outline-none focus:border-gray-900 dark:focus:border-gray-100" id="dropzone" tabindex="0" role="button" aria-label="Add images to compress">
+  <div class="m-4 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-xl bg-gray-50 dark:bg-gray-800/50 px-5 pt-14 pb-12 text-center cursor-pointer transition-colors hover:border-gray-900 dark:hover:border-gray-100 focus:outline-none focus:border-gray-900 dark:focus:border-gray-100" id="dropzone" tabindex="0" role="button" aria-label={cx.ariaAdd}>
     <div class="w-[52px] h-[52px] mx-auto mb-4 rounded-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 grid place-items-center">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
     </div>
-    <h2 class="text-xl font-semibold tracking-tight mb-1" data-i18n="dzTitle">Drop your images here</h2>
-    <p class="text-gray-500 dark:text-gray-400 text-[0.93rem] mb-6" data-i18n="dzSub">or paste from your clipboard (Ctrl/Cmd + V)</p>
-    <button class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium bg-[#0f7ab8] text-white hover:bg-[#0a5f8f] dark:bg-[#2ba9e6] dark:text-white dark:hover:bg-[#43b6e8] shadow-[0_1px_3px_rgba(0,55,112,0.30)] transition-colors" id="pickBtn" type="button" data-i18n="dzSelect">Select files</button>
+    <h2 class="text-xl font-semibold tracking-tight mb-1" data-i18n="dzTitle">{tt('dzTitle')}</h2>
+    <p class="text-gray-500 dark:text-gray-400 text-[0.93rem] mb-6" data-i18n="dzSub">{tt('dzSub')}</p>
+    <button class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium bg-[#0f7ab8] text-white hover:bg-[#0a5f8f] dark:bg-[#2ba9e6] dark:text-white dark:hover:bg-[#43b6e8] shadow-[0_1px_3px_rgba(0,55,112,0.30)] transition-colors" id="pickBtn" type="button" data-i18n="dzSelect">{tt('dzSelect')}</button>
     <div class="mt-5 text-xs text-gray-400 tracking-widest font-medium">JPG · PNG · WebP · GIF · AVIF · BMP · SVG</div>
     <input type="file" id="fileInput" accept="image/*" hidden />
   </div>
@@ -68,19 +74,19 @@ const formatMore = [];
   <div class="border-t border-gray-100 dark:border-gray-800 px-4 sm:px-8 py-7 grid gap-8 md:grid-cols-[1.4fr_1fr_1fr] [&>*]:min-w-0">
     <div>
       <div class="flex justify-between items-baseline mb-2.5">
-        <label for="quality" class="text-sm font-semibold" data-i18n="setQuality">Quality</label>
+        <label for="quality" class="text-sm font-semibold" data-i18n="setQuality">{tt('setQuality')}</label>
         <span class="font-mono text-[0.95rem] text-gray-900 dark:text-gray-100 font-semibold" id="qualityVal">80</span>
       </div>
       <input type="range" id="quality" min="10" max="100" step="1" value="80" class="w-full accent-gray-900 dark:accent-gray-100 h-7 cursor-pointer" />
-      <div class="flex justify-between text-xs text-gray-400 mt-0.5"><span data-i18n="setSmaller">Smaller file</span><span data-i18n="setSharper">Sharper image</span></div>
+      <div class="flex justify-between text-xs text-gray-400 mt-0.5"><span data-i18n="setSmaller">{tt('setSmaller')}</span><span data-i18n="setSharper">{tt('setSharper')}</span></div>
       <div class="flex flex-wrap gap-1.5 mt-3">
-        <button type="button" class="preset" data-q="50" data-i18n="presetSmall">Smallest · 50</button>
-        <button type="button" class="preset active" data-q="80" data-i18n="presetBalanced">Balanced · 80</button>
-        <button type="button" class="preset" data-q="92" data-i18n="presetNear">Near lossless · 92</button>
+        <button type="button" class="preset" data-q="50" data-i18n="presetSmall">{tt('presetSmall')}</button>
+        <button type="button" class="preset active" data-q="80" data-i18n="presetBalanced">{tt('presetBalanced')}</button>
+        <button type="button" class="preset" data-q="92" data-i18n="presetNear">{tt('presetNear')}</button>
       </div>
     </div>
     <div>
-      <span class="block text-sm font-semibold mb-2.5" data-i18n="setFormat">Output format</span>
+      <span class="block text-sm font-semibold mb-2.5" data-i18n="setFormat">{tt('setFormat')}</span>
       <div class="seg" id="formatSeg" role="group" aria-label="Output format">
         {formatToggle.map((b) => (
           <button type="button" data-fmt={b.fmt} class={initialFormat === b.fmt ? 'active' : undefined}>{b.label}</button>
@@ -89,20 +95,20 @@ const formatMore = [];
 
     </div>
     <div>
-      <label for="maxDim" class="block text-sm font-semibold mb-2.5" data-i18n="setMaxDim">Max width / height</label>
+      <label for="maxDim" class="block text-sm font-semibold mb-2.5" data-i18n="setMaxDim">{tt('setMaxDim')}</label>
       <select id="maxDim" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.92rem] font-medium">
-        <option value="0" selected={presetMaxDim === 0} data-i18n="dimOriginal">Original size</option>
+        <option value="0" selected={presetMaxDim === 0} data-i18n="dimOriginal">{tt('dimOriginal')}</option>
         <option value="3840" selected={presetMaxDim === 3840}>3840 px · 4K</option>
         <option value="2560" selected={presetMaxDim === 2560}>2560 px · QHD</option>
         <option value="1920" selected={presetMaxDim === 1920}>1920 px · Full HD</option>
-        <option value="1600" selected={presetMaxDim === 1600} data-i18n="dimHero">1600 px · web hero</option>
-        <option value="1280" selected={presetMaxDim === 1280} data-i18n="dimBlog">1280 px · blog / email</option>
-        <option value="800" selected={presetMaxDim === 800} data-i18n="dimThumb">800 px · thumbnail</option>
-        <option value="custom">Custom size…</option>
+        <option value="1600" selected={presetMaxDim === 1600} data-i18n="dimHero">{tt('dimHero')}</option>
+        <option value="1280" selected={presetMaxDim === 1280} data-i18n="dimBlog">{tt('dimBlog')}</option>
+        <option value="800" selected={presetMaxDim === 800} data-i18n="dimThumb">{tt('dimThumb')}</option>
+        <option value="custom">{cx.customSize}</option>
       </select>
       <div id="customSize" class="hidden mt-3 flex gap-2">
-        <input type="number" id="customW" min="1" inputmode="numeric" placeholder="Width px" class="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.9rem] font-medium" aria-label="Custom width in pixels" />
-        <input type="number" id="customH" min="1" inputmode="numeric" placeholder="Height px" class="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.9rem] font-medium" aria-label="Custom height in pixels" />
+        <input type="number" id="customW" min="1" inputmode="numeric" placeholder={cx.widthPh} class="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.9rem] font-medium" aria-label={cx.ariaCustomW} />
+        <input type="number" id="customH" min="1" inputmode="numeric" placeholder={cx.heightPh} class="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.9rem] font-medium" aria-label={cx.ariaCustomH} />
       </div>
     </div>
   </div>
@@ -110,33 +116,33 @@ const formatMore = [];
   <!-- Results -->
   <div class="results border-t border-gray-100 dark:border-gray-800" id="results">
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 sm:px-8 py-[18px] bg-gray-50 dark:bg-gray-800/60 border-b border-gray-100 dark:border-gray-800">
-      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="statCount">0</b><span class="text-[0.72rem] text-gray-400 font-medium" data-i18n="sumImages">Images</span></div>
-      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="statBefore">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium" data-i18n="sumBefore">Before</span></div>
-      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold text-emerald-600" id="statAfter">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium" data-i18n="sumAfter">After</span></div>
+      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="statCount">0</b><span class="text-[0.72rem] text-gray-400 font-medium" data-i18n="sumImages">{tt('sumImages')}</span></div>
+      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="statBefore">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium" data-i18n="sumBefore">{tt('sumBefore')}</span></div>
+      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold text-emerald-600" id="statAfter">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium" data-i18n="sumAfter">{tt('sumAfter')}</span></div>
       <div class="flex-1"></div>
-      <button class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors" id="clearBtn" type="button" data-i18n="sumClear">Clear all</button>
-      <button class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium bg-[#0f7ab8] text-white hover:bg-[#0a5f8f] dark:bg-[#2ba9e6] dark:text-white dark:hover:bg-[#43b6e8] shadow-[0_1px_3px_rgba(0,55,112,0.30)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed" id="downloadAllBtn" type="button" data-i18n="sumDownload">Download all (.zip)</button>
+      <button class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors" id="clearBtn" type="button" data-i18n="sumClear">{tt('sumClear')}</button>
+      <button class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium bg-[#0f7ab8] text-white hover:bg-[#0a5f8f] dark:bg-[#2ba9e6] dark:text-white dark:hover:bg-[#43b6e8] shadow-[0_1px_3px_rgba(0,55,112,0.30)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed" id="downloadAllBtn" type="button" data-i18n="sumDownload">{tt('sumDownload')}</button>
     </div>
     <ul class="file-list" id="fileList"></ul>
   </div>
 </div>
 
 <!-- Compare modal -->
-<div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-label="Before and after comparison">
+<div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-label={cx.ariaCompare}>
   <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl max-w-[860px] w-full max-h-[92vh] overflow-auto p-5 shadow-xl">
     <div class="flex justify-between items-center gap-3 mb-3.5">
       <h3 class="m-0 text-base font-semibold break-all" id="compareName">image.jpg</h3>
-      <button class="icon-btn" id="compareClose" type="button" aria-label="Close comparison">
+      <button class="icon-btn" id="compareClose" type="button" aria-label={cx.ariaCloseCompare}>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="compare" id="compareBox">
-      <img id="compareAfter" alt="Compressed image" />
-      <img class="top-img" id="compareBefore" alt="Original image" />
-      <span class="tag before" data-i18n="tagOriginal">ORIGINAL</span>
-      <span class="tag after" data-i18n="tagCompressed">COMPRESSED</span>
+      <img id="compareAfter" alt={cx.altAfter} />
+      <img class="top-img" id="compareBefore" alt={cx.altBefore} />
+      <span class="tag before" data-i18n="tagOriginal">{tt('tagOriginal')}</span>
+      <span class="tag after" data-i18n="tagCompressed">{tt('tagCompressed')}</span>
       <div class="handle" id="compareHandle" style="left:50%"></div>
-      <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Comparison slider" />
+      <input type="range" id="compareRange" min="0" max="100" value="50" aria-label={cx.ariaCompareSlider} />
     </div>
     <div class="modal-stats" id="compareStats"></div>
   </div>

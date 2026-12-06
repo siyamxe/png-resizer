@@ -1,0 +1,12 @@
+---
+import ToolPage from '../../../components/ToolPage.astro';
+import Compressor from '../../../components/Compressor.astro';
+import { getContent } from '../../../i18n/content';
+
+const locale = 'fr' as const;
+const tool = getContent(locale)!.tools.compressPng;
+---
+
+<ToolPage locale={locale} path="/tools/compress-png" tool={tool} variant="compress">
+  <Compressor locale={locale} presetFormat="png" />
+</ToolPage>

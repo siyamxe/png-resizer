@@ -1,0 +1,51 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { alternatesFor, localePath } from '../../../i18n/dict';
+import { getContent } from '../../../i18n/content';
+
+const locale = 'pt' as const;
+const hub = getContent(locale)!.hub;
+const L = (p: string) => localePath(locale, p);
+const pngTools = [
+  { href: L('/'), label: hub.labelResizePng },
+  { href: L('/tools/compress-png'), label: hub.labelCompressPng },
+];
+const imageTools = [
+  { href: L('/tools/image-resizer'), label: hub.labelResizeImage },
+  { href: L('/tools/image-converter'), label: hub.labelConverter },
+];
+---
+
+<Layout title={hub.metaTitle} description={hub.metaDesc} locale={locale} alternates={alternatesFor('/tools')}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <div class="mb-12">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">{hub.h1}</h1>
+      <p class="text-gray-500 dark:text-gray-400 text-lg leading-relaxed">{hub.lede}</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-x-6 gap-y-10">
+      <div>
+        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500 mb-3">PNG</p>
+        <div class="flex flex-col gap-3">
+          {pngTools.map((t) => (
+            <a href={t.href} class="flex items-center justify-between gap-6 px-5 py-4 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-gray-400 dark:hover:border-gray-600 transition-colors group">
+              <h3 class="font-semibold text-[1.02rem]">{t.label}</h3>
+              <span class="text-gray-300 dark:text-gray-600 group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors text-lg leading-none shrink-0" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500 mb-3">{hub.colImage}</p>
+        <div class="flex flex-col gap-3">
+          {imageTools.map((t) => (
+            <a href={t.href} class="flex items-center justify-between gap-6 px-5 py-4 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-gray-400 dark:hover:border-gray-600 transition-colors group">
+              <h3 class="font-semibold text-[1.02rem]">{t.label}</h3>
+              <span class="text-gray-300 dark:text-gray-600 group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors text-lg leading-none shrink-0" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

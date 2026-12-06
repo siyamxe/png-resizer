@@ -1,37 +1,48 @@
 ---
+import { localePath, type Locale } from '../i18n/dict';
+import { EN_CHROME, getContent } from '../i18n/content';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const chrome = locale === 'en' ? EN_CHROME : getContent(locale)!.chrome;
+const L = (p: string) => localePath(locale, p);
+
 const year = new Date().getFullYear();
 const resize = [
-  { href: '/tools/resize-png', label: 'Resize PNG' },
-  { href: '/tools/image-resizer', label: 'Resize Image' },
+  { href: L('/tools/resize-png'), label: chrome.toolResizePng },
+  { href: L('/tools/image-resizer'), label: chrome.toolResizeImage },
 ];
 const compress = [
-  { href: '/tools/compress-png', label: 'Compress PNG' },
-  { href: '/tools/compress-jpeg', label: 'Compress JPG' },
-  { href: '/tools/compress-webp', label: 'Compress WebP' },
+  { href: L('/tools/compress-png'), label: chrome.toolCompressPng },
+  { href: L('/tools/compress-jpeg'), label: chrome.toolCompressJpg },
+  { href: L('/tools/compress-webp'), label: chrome.toolCompressWebp },
 ];
+const convertBase = L('/tools/image-converter');
 const convert = [
-  { href: '/tools/image-converter', label: 'Image Converter' },
-  { href: '/tools/image-converter?to=jpg', label: 'PNG to JPG' },
-  { href: '/tools/image-converter?to=png', label: 'JPG to PNG' },
-  { href: '/tools/image-converter?to=webp', label: 'PNG to WebP' },
-  { href: '/tools/image-converter?to=pdf', label: 'Image to PDF' },
-  { href: '/tools/image-converter?to=docx', label: 'Image to DOCX' },
+  { href: convertBase, label: chrome.toolConverter },
+  { href: `${convertBase}?to=jpg`, label: 'PNG to JPG' },
+  { href: `${convertBase}?to=png`, label: 'JPG to PNG' },
+  { href: `${convertBase}?to=webp`, label: 'PNG to WebP' },
+  { href: `${convertBase}?to=pdf`, label: 'Image to PDF' },
+  { href: `${convertBase}?to=docx`, label: 'Image to DOCX' },
 ];
 const hub = [
-  { href: '/guide', label: 'Guide' },
-  { href: '/formats', label: 'Formats' },
-  { href: '/faq', label: 'FAQ' },
-  { href: '/about', label: 'About' },
+  { href: '/guide', label: chrome.linkGuide },
+  { href: '/formats', label: chrome.linkFormats },
+  { href: '/faq', label: chrome.linkFaq },
+  { href: '/about', label: chrome.linkAbout },
 ];
 const pages = [
-  { href: '/guide', label: 'Guide' },
-  { href: '/faq', label: 'FAQ' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/guide', label: chrome.linkGuide },
+  { href: '/faq', label: chrome.linkFaq },
+  { href: '/about', label: chrome.linkAbout },
+  { href: '/contact', label: chrome.linkContact },
 ];
 const legal = [
-  { href: '/privacy-policy', label: 'Privacy Policy' },
-  { href: '/terms', label: 'Terms' },
+  { href: '/privacy-policy', label: chrome.linkPrivacy },
+  { href: '/terms', label: chrome.linkTerms },
 ];
 const colTitle = 'text-white font-semibold text-sm mb-4';
 const linkCls = 'hover:text-white transition-colors';
@@ -41,21 +52,21 @@ const linkCls = 'hover:text-white transition-colors';
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-10">
       <nav aria-label="Resize tools">
-        <h3 class={colTitle}>Resize</h3>
+        <h3 class={colTitle}>{chrome.groupResize}</h3>
         <ul class="space-y-2.5 text-sm">
           {resize.map((l) => <li><a class={linkCls} href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
 
       <nav aria-label="Compress tools">
-        <h3 class={colTitle}>Compress</h3>
+        <h3 class={colTitle}>{chrome.groupCompress}</h3>
         <ul class="space-y-2.5 text-sm">
           {compress.map((l) => <li><a class={linkCls} href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
 
       <nav aria-label="Convert tools">
-        <h3 class={colTitle}>Convert</h3>
+        <h3 class={colTitle}>{chrome.groupConvert}</h3>
         <ul class="space-y-2.5 text-sm">
           {convert.map((l) => <li><a class={linkCls} href={l.href}>{l.label}</a></li>)}
         </ul>
@@ -63,25 +74,25 @@ const linkCls = 'hover:text-white transition-colors';
 
       <!-- Highlight card -->
       <div class="col-span-2 lg:col-span-1 rounded-2xl bg-white/5 dark:bg-white/10 p-5 self-start">
-        <h3 class="text-white font-semibold text-sm mb-4">Guides &amp; Help</h3>
+        <h3 class="text-white font-semibold text-sm mb-4">{chrome.footerGuidesHelp}</h3>
         <ul class="space-y-2.5 text-sm">
           {hub.map((l) => <li><a class={linkCls} href={l.href}>{l.label}</a></li>)}
         </ul>
         <div class="border-t border-white/10 mt-4 pt-4">
-          <a href="/tools" class="text-sm font-medium text-white hover:text-gray-200 transition-colors">Every tool, one page →</a>
+          <a href={L('/tools')} class="text-sm font-medium text-white hover:text-gray-200 transition-colors">{chrome.footerEveryTool}</a>
         </div>
       </div>
     </div>
 
     <div class="border-t border-gray-800 dark:border-gray-900 mt-12 pt-8 grid gap-8 md:grid-cols-2">
       <nav aria-label="Pages">
-        <h3 class={colTitle}>Pages</h3>
+        <h3 class={colTitle}>{chrome.footerPages}</h3>
         <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {pages.map((l) => <a class={linkCls} href={l.href}>{l.label}</a>)}
         </div>
       </nav>
       <nav aria-label="Legal">
-        <h3 class={colTitle}>Legal</h3>
+        <h3 class={colTitle}>{chrome.footerLegal}</h3>
         <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {legal.map((l) => <a class={linkCls} href={l.href}>{l.label}</a>)}
         </div>
@@ -89,13 +100,13 @@ const linkCls = 'hover:text-white transition-colors';
     </div>
 
     <p class="mt-10 text-xs leading-relaxed text-gray-500 dark:text-gray-600 max-w-3xl">
-      Everything runs locally in your browser, nothing is uploaded, stored or shared.
+      {chrome.footerNote}
     </p>
   </div>
 
   <div class="border-t border-gray-800 dark:border-gray-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-sm">
-      <p>© {year} Resize PNG. All rights reserved.</p>
+      <p>© {year} {chrome.rightsReserved}</p>
     </div>
   </div>
 </footer>

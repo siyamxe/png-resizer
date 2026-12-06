@@ -1,12 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { alternatesFor } from '../../i18n/dict';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
 import ToolAbout from '../../components/ToolAbout.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
-<Layout title="Compress WebP, Convert & Reduce WebP Free, No Upload" description="Compress and convert to WebP free in your browser. WebP is 25 to 35% smaller than JPG at the same quality, no uploads, no sign up.">
+<Layout title="Compress WebP, Convert & Reduce WebP Free, No Upload" description="Compress and convert to WebP free in your browser. WebP is 25 to 35% smaller than JPG at the same quality, no uploads, no sign up." alternates={alternatesFor('/tools/compress-webp')}>
 
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "WebApplication", "name": "Compress WebP \u00b7 Resize PNG", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Compress and convert to WebP free in your browser, no uploads."})} />
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">

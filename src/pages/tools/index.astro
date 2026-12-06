@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { alternatesFor } from '../../i18n/dict';
 
 const pngTools = [
   { href: '/', label: 'Resize PNG' },
@@ -11,7 +12,7 @@ const imageTools = [
 ];
 ---
 
-<Layout title="Tools, Resize PNG" description="Every Resize PNG tool, free in your browser: resize and compress PNGs, resize any image to exact pixels, and convert between JPG, PNG and WebP. No uploads, no sign up.">
+<Layout title="Tools, Resize PNG" description="Every Resize PNG tool, free in your browser: resize and compress PNGs, resize any image to exact pixels, and convert between JPG, PNG and WebP. No uploads, no sign up." alternates={alternatesFor('/tools')}>
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
     <!-- Header -->
     <div class="mb-12">

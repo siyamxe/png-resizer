@@ -7,6 +7,15 @@
  * needed global styles are carried here (the resizer page does not load
  * Compressor). Labels are English-only for v1 (no i18n keys exist for it).
  */
+import { RZ } from '../i18n/toolui';
+import type { Locale } from '../i18n/dict';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const s = RZ[locale];
+
 const formatButtons = [
   { fmt: 'image/png', label: 'PNG' },
   { fmt: 'image/jpeg', label: 'JPG' },
@@ -14,25 +23,25 @@ const formatButtons = [
 ];
 ---
 
-<div class="drag-veil" id="rz-dragVeil">Drop images to resize</div>
+<div class="drag-veil" id="rz-dragVeil">{s.veil}</div>
 
 <!-- Mode toggle: outside the tool card, top-left -->
 <div class="flex justify-start mb-3">
-  <div class="inline-flex rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-1 gap-1" role="group" aria-label="Upload mode">
-    <button type="button" id="rz-modeSingle" class="mode-btn active">Single</button>
-    <button type="button" id="rz-modeBulk" class="mode-btn">Bulk</button>
+  <div class="inline-flex rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-1 gap-1" role="group" aria-label={s.uploadMode}>
+    <button type="button" id="rz-modeSingle" class="mode-btn active">{s.modeSingle}</button>
+    <button type="button" id="rz-modeBulk" class="mode-btn">{s.modeBulk}</button>
   </div>
 </div>
 
 <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-none border border-gray-200 dark:border-gray-800 overflow-hidden" id="rz-tool">
   <!-- Dropzone -->
-  <div class="m-4 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-xl bg-gray-50 dark:bg-gray-800/50 px-5 pt-14 pb-12 text-center cursor-pointer transition-colors hover:border-gray-900 dark:hover:border-gray-100 focus:outline-none focus:border-gray-900 dark:focus:border-gray-100" id="rz-dropzone" tabindex="0" role="button" aria-label="Add images to resize">
+  <div class="m-4 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-xl bg-gray-50 dark:bg-gray-800/50 px-5 pt-14 pb-12 text-center cursor-pointer transition-colors hover:border-gray-900 dark:hover:border-gray-100 focus:outline-none focus:border-gray-900 dark:focus:border-gray-100" id="rz-dropzone" tabindex="0" role="button" aria-label={s.ariaAdd}>
     <div class="w-[52px] h-[52px] mx-auto mb-4 rounded-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 grid place-items-center">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
     </div>
-    <h2 class="text-xl font-semibold tracking-tight mb-1">Drop your images here</h2>
-    <p class="text-gray-500 dark:text-gray-400 text-[0.93rem] mb-6">or paste from your clipboard (Ctrl/Cmd + V)</p>
-    <button class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium bg-[#0f7ab8] text-white hover:bg-[#0a5f8f] dark:bg-[#2ba9e6] dark:text-white dark:hover:bg-[#43b6e8] shadow-[0_1px_3px_rgba(0,55,112,0.30)] transition-colors" id="rz-pickBtn" type="button">Select files</button>
+    <h2 class="text-xl font-semibold tracking-tight mb-1">{s.dzTitle}</h2>
+    <p class="text-gray-500 dark:text-gray-400 text-[0.93rem] mb-6">{s.dzSub}</p>
+    <button class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium bg-[#0f7ab8] text-white hover:bg-[#0a5f8f] dark:bg-[#2ba9e6] dark:text-white dark:hover:bg-[#43b6e8] shadow-[0_1px_3px_rgba(0,55,112,0.30)] transition-colors" id="rz-pickBtn" type="button">{s.dzSelect}</button>
     <div class="mt-5 text-xs text-gray-400 tracking-widest font-medium">JPG · PNG · WebP · GIF · AVIF · BMP · SVG</div>
     <input type="file" id="rz-fileInput" accept="image/*" hidden />
   </div>
@@ -40,19 +49,19 @@ const formatButtons = [
   <!-- Settings -->
   <div class="border-t border-gray-100 dark:border-gray-800 px-4 sm:px-8 py-7 grid gap-8 md:grid-cols-3">
     <div>
-      <span class="block text-sm font-semibold mb-2.5">Dimensions (px)</span>
+      <span class="block text-sm font-semibold mb-2.5">{s.dimensions}</span>
       <div class="flex items-center gap-2">
-        <input type="number" id="rz-width" min="1" placeholder="Width" aria-label="Width in pixels" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.92rem] font-medium" />
+        <input type="number" id="rz-width" min="1" placeholder={s.widthPh} aria-label={s.ariaWidth} class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.92rem] font-medium" />
         <span class="text-gray-400 font-medium" aria-hidden="true">×</span>
-        <input type="number" id="rz-height" min="1" placeholder="Height" aria-label="Height in pixels" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.92rem] font-medium" />
+        <input type="number" id="rz-height" min="1" placeholder={s.heightPh} aria-label={s.ariaHeight} class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 rounded-xl focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 outline-none text-[0.92rem] font-medium" />
       </div>
       <label class="flex items-center gap-2 mt-3 cursor-pointer select-none">
         <input type="checkbox" id="rz-lock" checked class="w-4 h-4 accent-gray-900 dark:accent-gray-100 cursor-pointer" />
-        <span class="text-sm text-gray-600 dark:text-gray-300">Keep aspect ratio</span>
+        <span class="text-sm text-gray-600 dark:text-gray-300">{s.keepAspect}</span>
       </label>
     </div>
     <div>
-      <span class="block text-sm font-semibold mb-2.5">Scale</span>
+      <span class="block text-sm font-semibold mb-2.5">{s.scale}</span>
       <div class="flex flex-wrap gap-1.5" id="rz-scaleRow">
         <button type="button" class="preset" data-scale="25">25%</button>
         <button type="button" class="preset" data-scale="50">50%</button>
@@ -62,8 +71,8 @@ const formatButtons = [
 
     </div>
     <div>
-      <span class="block text-sm font-semibold mb-2.5">Output format</span>
-      <div class="seg" id="rz-formatSeg" role="group" aria-label="Output format">
+      <span class="block text-sm font-semibold mb-2.5">{s.outputFormat}</span>
+      <div class="seg" id="rz-formatSeg" role="group" aria-label={s.outputFormat}>
         {formatButtons.map((b) => (
           <button type="button" data-fmt={b.fmt} class={b.fmt === 'image/png' ? 'active' : undefined}>{b.label}</button>
         ))}
@@ -75,12 +84,12 @@ const formatButtons = [
   <!-- Results -->
   <div class="results border-t border-gray-100 dark:border-gray-800" id="rz-results">
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 sm:px-8 py-[18px] bg-gray-50 dark:bg-gray-800/60 border-b border-gray-100 dark:border-gray-800">
-      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="rz-statCount">0</b><span class="text-[0.72rem] text-gray-400 font-medium">Images</span></div>
-      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="rz-statBefore">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium">Before</span></div>
-      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold text-emerald-600" id="rz-statAfter">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium">After</span></div>
+      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="rz-statCount">0</b><span class="text-[0.72rem] text-gray-400 font-medium">{s.images}</span></div>
+      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold" id="rz-statBefore">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium">{s.before}</span></div>
+      <div class="flex flex-col"><b class="font-mono text-[0.98rem] font-semibold text-emerald-600" id="rz-statAfter">0 KB</b><span class="text-[0.72rem] text-gray-400 font-medium">{s.after}</span></div>
       <div class="flex-1"></div>
-      <button class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors" id="rz-clearBtn" type="button">Clear all</button>
-      <button class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium bg-[#0f7ab8] text-white hover:bg-[#0a5f8f] dark:bg-[#2ba9e6] dark:text-white dark:hover:bg-[#43b6e8] shadow-[0_1px_3px_rgba(0,55,112,0.30)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed" id="rz-downloadAllBtn" type="button">Download all (.zip)</button>
+      <button class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors" id="rz-clearBtn" type="button">{s.clearAll}</button>
+      <button class="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium bg-[#0f7ab8] text-white hover:bg-[#0a5f8f] dark:bg-[#2ba9e6] dark:text-white dark:hover:bg-[#43b6e8] shadow-[0_1px_3px_rgba(0,55,112,0.30)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed" id="rz-downloadAllBtn" type="button">{s.downloadAll}</button>
     </div>
     <ul class="file-list" id="rz-fileList"></ul>
   </div>
@@ -161,6 +170,8 @@ const formatButtons = [
 
 <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
+<script is:inline set:html={`window.__rzS = ${JSON.stringify(s)};`}></script>
+
 <script is:inline>
   (function () {
     "use strict";
@@ -179,11 +190,12 @@ const formatButtons = [
     var reprocessTimer = null;
     var toastTimer = null;
 
+    var S = window.__rzS || {};
     var FORMAT_NOTES = {
-      "auto": "Keeps each file's own format.",
-      "image/png": "Outputs PNG, transparency preserved, lossless.",
-      "image/jpeg": "Outputs JPG, transparency becomes white.",
-      "image/webp": "Outputs WebP, small files, transparency kept."
+      "auto": S.noteAuto || "Keeps each file's own format.",
+      "image/png": S.notePng || "Outputs PNG, transparency preserved, lossless.",
+      "image/jpeg": S.noteJpeg || "Outputs JPG, transparency becomes white.",
+      "image/webp": S.noteWebp || "Outputs WebP, small files, transparency kept."
     };
     var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
@@ -269,7 +281,7 @@ const formatButtons = [
         processItem(item);
       });
       if (added === 0) {
-        showToast("Only image files, please.");
+        showToast(S.onlyImages || "Only image files, please.");
       } else {
         updateSummary();
         results.classList.add("show");
@@ -295,7 +307,7 @@ const formatButtons = [
         item.outName = item.name;
         item.outType = item.type;
         item.keptOriginal = true;
-        item.note = item.type === "image/gif" ? "GIF kept as is" : "SVG kept as is";
+        item.note = item.type === "image/gif" ? (S.gifKept || "GIF kept as is") : (S.svgKept || "SVG kept as is");
         item.status = "done";
         loadImage(item.origURL).then(function (img) {
           item.width = img.naturalWidth; item.height = img.naturalHeight;
@@ -316,7 +328,7 @@ const formatButtons = [
         updateSummary();
       }).catch(function () {
         item.status = "error";
-        item.error = "Could not read this file.";
+        item.error = S.readError || "Could not read this file.";
         renderItem(item);
         updateSummary();
       });
@@ -347,7 +359,7 @@ const formatButtons = [
           finish(blob, outType);
 
           function finish(b, type) {
-            if (!b) { item.status = "error"; item.error = "Resize failed."; resolve(); return; }
+            if (!b) { item.status = "error"; item.error = S.resizeFailed || "Resize failed."; resolve(); return; }
             if (item.outURL && item.outURL !== item.origURL) URL.revokeObjectURL(item.outURL);
             item.outBlob = b;
             item.outURL = URL.createObjectURL(b);
@@ -382,16 +394,16 @@ const formatButtons = [
       if (item.status === "done" && item.outW) dims += " → " + item.outW + " × " + item.outH + " px";
       var body = "";
       if (item.status === "working") {
-        body = '<div class="working"><span class="spinner"></span> Resizing…</div>';
+        body = '<div class="working"><span class="spinner"></span> ' + (S.working || 'Resizing…') + '</div>';
       } else if (item.status === "error") {
-        body = '<div class="f-sizes"><span class="pill err">Error</span><span style="font-size:.85rem;color:#9ca3af">' + esc(item.error) + "</span></div>";
+        body = '<div class="f-sizes"><span class="pill err">' + (S.errorPill || 'Error') + '</span><span style="font-size:.85rem;color:#9ca3af">' + esc(item.error) + "</span></div>";
       } else {
         var pct = item.origSize > 0 ? Math.round((1 - item.outSize / item.origSize) * 100) : 0;
         var pill;
-        if (item.keptOriginal) pill = '<span class="pill flat">' + esc(item.note || "Kept original") + "</span>";
+        if (item.keptOriginal) pill = '<span class="pill flat">' + esc(item.note || S.keptOriginal || "Kept original") + "</span>";
         else if (pct > 0) pill = '<span class="pill">−' + pct + "%</span>";
         else if (pct < 0) pill = '<span class="pill flat">+' + Math.abs(pct) + "%</span>";
-        else pill = '<span class="pill flat">Same size</span>';
+        else pill = '<span class="pill flat">' + (S.sameSize || 'Same size') + '</span>';
         body =
           '<div class="f-sizes">' +
             '<span class="old">' + formatBytes(item.origSize) + '</span>' +
@@ -402,12 +414,12 @@ const formatButtons = [
       var actions = "";
       if (item.status === "done") {
         actions =
-          '<button class="icon-btn primary" type="button" data-act="download" aria-label="Download" title="Download">' +
+          '<button class="icon-btn primary" type="button" data-act="download" aria-label="' + (S.download || 'Download') + '" title="' + (S.download || 'Download') + '">' +
             '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>' +
           "</button>";
       }
       actions +=
-        '<button class="icon-btn" type="button" data-act="remove" aria-label="Remove" title="Remove">' +
+        '<button class="icon-btn" type="button" data-act="remove" aria-label="' + (S.remove || 'Remove') + '" title="' + (S.remove || 'Remove') + '">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
         "</button>";
 
@@ -491,7 +503,7 @@ const formatButtons = [
 
     $("rz-clearBtn").addEventListener("click", function () {
       items.slice().forEach(removeItem);
-      showToast("Cleared.");
+      showToast(S.cleared || "Cleared.");
     });
 
     function scheduleReprocess() {
@@ -617,7 +629,7 @@ const formatButtons = [
     window.addEventListener("paste", function (e) {
       if (e.clipboardData && e.clipboardData.files.length) {
         addFiles(e.clipboardData.files);
-        showToast("Image pasted.");
+        showToast(S.pasted || "Image pasted.");
       }
     });
 

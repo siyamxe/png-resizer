@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import I18n from '../components/I18n.astro';
+import { HTML_LANG, OG_LOCALE, LOCALES, type Locale } from '../i18n/dict';
 
 interface Props {
   title: string;
@@ -9,6 +10,10 @@ interface Props {
   canonical?: string;
   ogType?: string;
   ogImage?: string;
+  /** Page language. Localized pages pass their locale; English is default. */
+  locale?: Locale;
+  /** Map of locale to path for the same page, drives hreflang + picker links. */
+  alternates?: Record<Locale, string> | null;
 }
 
 const {
@@ -17,6 +22,8 @@ const {
   canonical,
   ogType = 'website',
   ogImage,
+  locale = 'en',
+  alternates = null,
 } = Astro.props;
 
 const brand = 'Resize PNG';
@@ -27,16 +34,23 @@ const GA_ID = ''; // Google Analytics measurement ID, set when the property is c
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={HTML_LANG[locale]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    {alternates && LOCALES.map((l) => (
+      <link rel="alternate" hreflang={HTML_LANG[l]} href={new URL(alternates[l], Astro.site).toString()} />
+    ))}
+    {alternates && (
+      <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, Astro.site).toString()} />
+    )}
     <meta name="robots" content="index, follow" />
 
     <!-- Open Graph -->
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -103,11 +117,11 @@ const GA_ID = ''; // Google Analytics measurement ID, set when the property is c
 </head>
   <body class="relative min-h-screen flex flex-col overflow-x-clip bg-white font-sans text-[#0d253d] antialiased selection:bg-gray-900 selection:text-white dark:bg-gray-950 dark:text-gray-100">
     <div class="stripe-mesh pointer-events-none absolute inset-x-0 top-0 h-[540px] dark:opacity-[0.14]" aria-hidden="true"></div>
-    <Header />
+    <Header locale={locale} alternates={alternates} />
     <main class="flex-1">
       <slot />
     </main>
-    <Footer />
-    <I18n />
+    <Footer locale={locale} />
+    <I18n fixedLang={locale !== 'en' ? locale : undefined} />
   </body>
 </html>

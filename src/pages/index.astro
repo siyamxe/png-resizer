@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { alternatesFor } from '../i18n/dict';
 import Compressor from '../components/Compressor.astro';
 import HowTo from '../components/HowTo.astro';
 import Benefits from '../components/Benefits.astro';
@@ -18,7 +19,7 @@ const webAppJsonLd = {
 };
 ---
 
-<Layout title="Resize PNG Online, Free PNG Resizer, No Upload">
+<Layout title="Resize PNG Online, Free PNG Resizer, No Upload" alternates={alternatesFor('/')}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(webAppJsonLd)} />
 
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

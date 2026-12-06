@@ -1,0 +1,53 @@
+---
+/**
+ * ToolPage, the shared shell for localized tool pages. Mirrors the English
+ * tool page structure exactly (header, tool, HowTo, Benefits, ToolAbout,
+ * optional FAQ) with copy from the locale content module. The tool engine
+ * itself is passed in as the default slot by each localized page file.
+ */
+import Layout from '../layouts/Layout.astro';
+import HowTo from './HowTo.astro';
+import Benefits from './Benefits.astro';
+import ToolAbout from './ToolAbout.astro';
+import Faq from './Faq.astro';
+import { alternatesFor, type Locale } from '../i18n/dict';
+import { getContent, type ToolContent } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+  /** English path of this page type, e.g. /tools/resize-png */
+  path: string;
+  tool: ToolContent;
+  variant: 'resize' | 'compress' | 'convert';
+}
+const { locale, path, tool, variant } = Astro.props;
+const chrome = getContent(locale)!.chrome;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: tool.schemaName,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (web browser)',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  description: tool.schemaDesc,
+};
+---
+
+<Layout title={tool.metaTitle} description={tool.metaDesc} locale={locale} alternates={alternatesFor(path)}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <div class="text-center mb-10">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">{tool.h1}</h1>
+      <p class="text-gray-500 dark:text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">{tool.lede}</p>
+    </div>
+
+    <slot />
+
+    <HowTo variant={variant} title={tool.howtoTitle} steps={tool.howtoSteps} />
+    <Benefits locale={locale} />
+    <ToolAbout title={tool.aboutTitle} paras={tool.aboutParas} />
+    {tool.faqItems && (
+      <Faq heading={chrome.faqHeading} sub={tool.faqSub} items={tool.faqItems} />
+    )}
+  </div>
+</Layout>

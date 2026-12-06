@@ -8,8 +8,9 @@ interface Props {
   items: { q: string; a: string }[];
   sub?: string;
   asPageTitle?: boolean;
+  heading?: string;
 }
-const { items, sub, asPageTitle = false } = Astro.props;
+const { items, sub, asPageTitle = false, heading = 'Frequently Asked Questions' } = Astro.props;
 const Heading = asPageTitle ? 'h1' : 'h2';
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -24,7 +25,7 @@ const faqJsonLd = {
 
 <section class="mt-24 max-w-3xl mx-auto bg-[#f6f9fc] dark:bg-gray-900/50 rounded-3xl px-5 py-9 sm:px-9 sm:py-11">
   <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
-  <Heading class="text-2xl sm:text-3xl font-bold tracking-tight text-center">Frequently Asked Questions</Heading>
+  <Heading class="text-2xl sm:text-3xl font-bold tracking-tight text-center">{heading}</Heading>
   {sub && <p class="text-center text-gray-500 dark:text-gray-400 mt-3">{sub}</p>}
   <div class="divide-y divide-gray-200 dark:divide-gray-800 mt-10">
     {items.map((it, i) => (

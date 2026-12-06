@@ -1,29 +1,49 @@
 ---
+import { localePath, type Locale } from '../i18n/dict';
+import { EN_CHROME, getContent } from '../i18n/content';
+
+interface Props {
+  locale?: Locale;
+  alternates?: Record<Locale, string> | null;
+}
+const { locale = 'en', alternates = null } = Astro.props;
+const chrome = locale === 'en' ? EN_CHROME : getContent(locale)!.chrome;
+const L = (p: string) => localePath(locale, p);
+
 const currentPath = Astro.url.pathname;
 
 const resizeTools = [
-  { href: '/tools/resize-png', label: 'Resize PNG' },
-  { href: '/tools/image-resizer', label: 'Resize Image' },
+  { href: L('/tools/resize-png'), label: chrome.toolResizePng },
+  { href: L('/tools/image-resizer'), label: chrome.toolResizeImage },
 ];
 const compressTools = [
-  { href: '/tools/compress-png', label: 'Compress PNG' },
-  { href: '/tools/compress-jpeg', label: 'Compress JPG' },
-  { href: '/tools/compress-webp', label: 'Compress WebP' },
+  { href: L('/tools/compress-png'), label: chrome.toolCompressPng },
+  { href: L('/tools/compress-jpeg'), label: chrome.toolCompressJpg },
+  { href: L('/tools/compress-webp'), label: chrome.toolCompressWebp },
 ];
 const groups = [
-  { label: 'Resize', href: '/', tools: resizeTools },
-  { label: 'Compress', href: '/tools/compress-png', tools: compressTools },
+  { label: chrome.groupResize, href: L('/'), tools: resizeTools },
+  { label: chrome.groupCompress, href: L('/tools/compress-png'), tools: compressTools },
 ];
+const homePath = L('/');
 const groupActive = (tools: { href: string }[]) =>
-  tools.some((t) => (t.href === '/' ? currentPath === '/' : currentPath.startsWith(t.href)));
-const convertActive = currentPath.startsWith('/tools/image-converter');
+  tools.some((t) => (t.href === homePath ? currentPath === homePath : currentPath.startsWith(t.href)));
+const convertActive = currentPath.startsWith(L('/tools/image-converter'));
+const langOptions = [
+  { value: 'en', label: 'English' },
+  { value: 'es', label: 'Español' },
+  { value: 'fr', label: 'Français' },
+  { value: 'de', label: 'Deutsch' },
+  { value: 'pt', label: 'Português' },
+  { value: 'hi', label: 'हिन्दी' },
+];
 ---
 
 <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-200/60 dark:bg-gray-950/80 dark:border-gray-800/60">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 gap-3">
       <!-- Logo -->
-      <a href="/" class="flex items-center gap-2.5 shrink-0 min-w-0">
+      <a href={homePath} class="flex items-center gap-2.5 shrink-0 min-w-0">
         <img src="/favicon.svg" alt="" class="w-9 h-9 rounded-xl shrink-0" width="36" height="36" />
         <span class="hidden min-[480px]:inline whitespace-nowrap text-base lg:text-lg font-bold tracking-tight text-gray-900 dark:text-white">Resize PNG</span>
       </a>
@@ -53,14 +73,14 @@ const convertActive = currentPath.startsWith('/tools/image-converter');
           </div>
         ))}
         <a
-          href="/tools/image-converter"
+          href={L('/tools/image-converter')}
           class={`px-3 py-2 rounded-full text-sm font-medium transition-colors ${
             convertActive
               ? 'text-gray-900 bg-gray-100 dark:text-white dark:bg-gray-800'
               : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
           }`}
         >
-          Convert
+          {chrome.groupConvert}
         </a>
       </nav>
 
@@ -68,13 +88,10 @@ const convertActive = currentPath.startsWith('/tools/image-converter');
         <!-- Language -->
         <div class="relative flex items-center">
           <svg class="absolute left-2.5 pointer-events-none text-gray-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <select id="langSelect" aria-label="Language" class="appearance-none border border-gray-200 bg-white text-gray-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 rounded-full pl-7 pr-6 sm:pl-8 sm:pr-7 py-1.5 text-[13px] sm:text-sm font-medium cursor-pointer max-w-[7rem] sm:max-w-none">
-            <option value="en">English</option>
-            <option value="es">Español</option>
-            <option value="fr">Français</option>
-            <option value="de">Deutsch</option>
-            <option value="pt">Português</option>
-            <option value="hi">हिन्दी</option>
+          <select id="langSelect" aria-label="Language" data-picker-alternates={alternates ? JSON.stringify(alternates) : undefined} class="appearance-none border border-gray-200 bg-white text-gray-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 rounded-full pl-7 pr-6 sm:pl-8 sm:pr-7 py-1.5 text-[13px] sm:text-sm font-medium cursor-pointer max-w-[7rem] sm:max-w-none">
+            {langOptions.map((o) => (
+              <option value={o.value} selected={locale !== 'en' && locale === o.value ? true : undefined}>{o.label}</option>
+            ))}
           </select>
           <svg class="absolute right-2.5 pointer-events-none text-gray-400" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
         </div>
@@ -106,8 +123,8 @@ const convertActive = currentPath.startsWith('/tools/image-converter');
           ))}
         </>
       ))}
-      <p class="px-3 pt-2.5 pb-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500">Convert</p>
-      <a href="/tools/image-converter" class="px-3 py-2 pl-6 rounded-lg text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">Image Converter</a>
+      <p class="px-3 pt-2.5 pb-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500">{chrome.groupConvert}</p>
+      <a href={L('/tools/image-converter')} class="px-3 py-2 pl-6 rounded-lg text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">{chrome.toolConverter}</a>
     </div>
   </nav>
 
@@ -119,5 +136,28 @@ const convertActive = currentPath.startsWith('/tools/image-converter');
       var dark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
     });
+    /* Language picker: real navigation between locale URLs. Hindi has no
+       route, so it stays a client side swap (via the English page when the
+       current page is localized). */
+    (function () {
+      var sel = document.getElementById('langSelect');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        var v = sel.value;
+        var alts = null;
+        try { alts = JSON.parse(sel.getAttribute('data-picker-alternates') || 'null'); } catch (e) {}
+        if (alts && alts[v]) { window.location.href = alts[v]; return; }
+        if (v === 'hi' && alts) {
+          try { localStorage.setItem('lang', 'hi'); } catch (e) {}
+          window.location.href = alts.en;
+          return;
+        }
+        if (v === 'hi' || v === 'en') {
+          if (window.__icApplyLang) window.__icApplyLang(v);
+          return;
+        }
+        window.location.href = '/' + v + '/';
+      });
+    })();
   </script>
 </header>

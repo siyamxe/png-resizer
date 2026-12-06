@@ -1,12 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { alternatesFor } from '../../i18n/dict';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
 import ToolAbout from '../../components/ToolAbout.astro';
 import ImageResizer from '../../components/ImageResizer.astro';
 ---
 
-<Layout title="Resize Image, Resize Images Online Free" description="Resize images online free: set exact pixel dimensions or scale by percentage, JPG, PNG and WebP, transparency preserved for PNG. No uploads, no sign up, everything runs in your browser.">
+<Layout title="Resize Image, Resize Images Online Free" description="Resize images online free: set exact pixel dimensions or scale by percentage, JPG, PNG and WebP, transparency preserved for PNG. No uploads, no sign up, everything runs in your browser." alternates={alternatesFor('/tools/image-resizer')}>
 
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "WebApplication", "name": "Resize Image \u00b7 Resize PNG", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Resize images online free: set exact pixel dimensions or scale by percentage, JPG, PNG and WebP."})} />
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
