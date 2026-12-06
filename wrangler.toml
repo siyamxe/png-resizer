@@ -1,7 +1,7 @@
 # Cloudflare Workers — static site config for PNG Resizer
 # Deploy with: npx wrangler deploy
-# Serves the Astro build output (dist/) at https://pngresizer.online
-# (worker name "png-resizer"; the custom domain pngresizer.online is the
+# Serves the Astro build output (dist/) at https://resizepngonline.com
+# (worker name "png-resizer"; the custom domain resizepngonline.com is the
 # address configured in astro.config.mjs.)
 
 name = "png-resizer"

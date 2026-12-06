@@ -5,7 +5,7 @@ with no uploads, no sign-up and no watermark, transparency preserved. Batch
 process, convert formats (JPG/WebP supported), strip EXIF metadata, and
 compare before/after, all on the visitor's device.
 
-**Live URL:** https://pngresizer.online
+**Live URL:** https://resizepngonline.com
 (`site` in `astro.config.mjs`; worker name `png-resizer` in `wrangler.toml`)
 
 ## Stack
@@ -44,7 +44,7 @@ src/
 ## Deploy
 
 Run `npm run build` and publish `dist/` to any static host, or deploy with
-`npx wrangler deploy` (see `wrangler.toml`) to Cloudflare at pngresizer.online.
+`npx wrangler deploy` (see `wrangler.toml`) to Cloudflare at resizepngonline.com.
 Every page
 is a real directory with its own `index.html`, so clean URLs work out of the
 box.

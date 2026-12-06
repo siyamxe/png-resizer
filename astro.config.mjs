@@ -5,6 +5,6 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.new/config
 export default defineConfig({
-  site: 'https://pngresizer.online',
+  site: 'https://resizepngonline.com',
   integrations: [tailwind(), sitemap()],
 });

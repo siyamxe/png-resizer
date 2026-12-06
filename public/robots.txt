@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pngresizer.online/sitemap-index.xml
+Sitemap: https://resizepngonline.com/sitemap-index.xml
