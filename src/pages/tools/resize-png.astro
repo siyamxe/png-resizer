@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
+import ToolAbout from '../../components/ToolAbout.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
@@ -20,6 +21,7 @@ import Compressor from '../../components/Compressor.astro';
 
     <HowTo variant="resize" title="How to Resize a PNG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your PNGs into the box.", "Pick a <strong>target size</strong> from the Max width / height dropdown, results update instantly.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
+    <ToolAbout title="About this PNG resizer" paras={["This page is the specialist tool on the site: it takes PNG files and returns them at the dimensions you actually need. Set a maximum width and height and every image is scaled down proportionally to fit inside that box, so a tall screenshot and a wide banner both come out right without any manual maths. Images smaller than your limit are left untouched, never stretched.", "PNG output at quality 100 is fully lossless, and the transparency channel is carried through exactly, which makes the tool safe for logos, icons and interface graphics. Drop the quality below 100 and the tool trims the color palette instead, usually cutting the file size hard while the image on screen stays the same. Everything runs in your browser, in bulk if you want, and downloads are ready the moment the resize finishes.", "A practical habit worth adopting: always resize from the original file, never from an already resized copy. Each generation starts from less data than the one before, so working from the master keeps every result as sharp as the first. Keep one untouched folder of originals and treat this page as the last step before an image goes out into the world."]} />
 
   </div>
 </Layout>

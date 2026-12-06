@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  paras: string[];
+}
+const { title, paras } = Astro.props;
+---
+
+<section class="border-t border-gray-100 dark:border-gray-800">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-5">{title}</h2>
+    {paras.map((p) => (
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4 last:mb-0" set:html={p} />
+    ))}
+  </div>
+</section>

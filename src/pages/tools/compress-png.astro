@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
+import ToolAbout from '../../components/ToolAbout.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
@@ -20,6 +21,7 @@ import Compressor from '../../components/Compressor.astro';
 
     <HowTo variant="compress" title="How to Compress a PNG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Move the <strong>quality</strong> slider and watch each file size update live.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
+    <ToolAbout title="About PNG compression" paras={["PNG compression here does not touch your dimensions at all. It works on the color palette: most PNG graphics use far fewer colors than the millions the format can store, so at quality settings below 100 the tool rebuilds the image with a leaner palette and the file shrinks, often by half or more, with no visible change on screen. At quality 100 the output is fully lossless, a pure re encode with every pixel preserved.", "This is the right tool for screenshots, logos and diagrams that are already the correct size but too heavy to upload or attach. Transparency survives untouched, text stays sharp, and because the work happens in your browser you can push a whole folder of assets through in one batch and download them as a single ZIP.", "Where does the saving show up most? Screenshots are the classic case: a full screen capture saved as PNG can weigh several megabytes, yet most of its areas are flat color that a leaner palette describes perfectly. Interface exports, scanned documents and line art behave the same way. Photographic PNGs save less through palette work, and for those, resizing or a WebP conversion usually wins bigger."]} />
 
   </div>
 </Layout>

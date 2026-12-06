@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
+import ToolAbout from '../../components/ToolAbout.astro';
 import Faq from '../../components/Faq.astro';
 import ImageConverter from '../../components/ImageConverter.astro';
 ---
@@ -21,6 +22,7 @@ import ImageConverter from '../../components/ImageConverter.astro';
 
     <HowTo variant="convert" title="How to Convert an Image?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Choose the <strong>target format</strong>, JPG, PNG, WebP, PDF, DOCX and more.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
+    <ToolAbout title="About the image converter" paras={["Formats are a compatibility problem. A design tool exports PNG, a form demands JPG, a website wants WebP for speed, and a client asks for the same picture inside a Word document. This converter turns one image into the format the situation requires: JPG, PNG, WebP, PDF, DOCX, SVG, AVIF, TIFF, BMP, ICO or TGA, all from the same page.", "Conversion is honest about what changes. PNG, TIFF and BMP outputs are lossless, while JPG, WebP and AVIF use the quality slider to trade a little detail for much smaller files. Formats without transparency, like JPG and PDF, place transparent areas on white, and the preview shows you exactly what will come out before you download. Single files or whole batches, everything converts locally in your browser.", "One warning that saves real pain: converting a file never adds information. A JPG turned into a PNG does not become sharper or more editable, it simply becomes a PNG carrying the same picture, usually in a bigger file. Convert for compatibility, for transparency support or for a format a platform demands, and keep your original somewhere safe in case you need to convert again differently."]} />
     <Faq sub="Quick answers about converting images with this tool." items={[{ q: "Which formats can I convert to?", a: "JPG, PNG, WebP, PDF, DOCX (Word), SVG, AVIF, TIFF, BMP, ICO and TGA. JPG is the default, the most compatible format everywhere."}, { q: "What happens to transparency in JPG, PDF or DOCX?", a: "Those formats have no transparency, so transparent areas are placed on white. Keep PNG, WebP, AVIF or SVG output if you need transparency preserved."}, { q: "Is the DOCX a real Word file?", a: "Yes, a standard .docx with your image placed on the page at print size. It opens in Microsoft Word, Google Docs and LibreOffice."}, { q: "Can I convert multiple images at once?", a: "Yes. Switch to Bulk mode, drop the batch, and download every converted file together as one ZIP."}, { q: "Does converting reduce quality?", a: "PNG, TIFF and BMP outputs are lossless. JPG, WebP and AVIF use the quality slider, 90 is near original, lower values trade a little detail for much smaller files."}, { q: "Are my images uploaded to a server?", a: "No. Everything happens locally in your browser, your files never leave your device, so there is nothing to store, share or leak."}]} />
 
   </div>

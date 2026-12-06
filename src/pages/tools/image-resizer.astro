@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
+import ToolAbout from '../../components/ToolAbout.astro';
 import ImageResizer from '../../components/ImageResizer.astro';
 ---
 
@@ -20,6 +21,7 @@ import ImageResizer from '../../components/ImageResizer.astro';
 
     <HowTo variant="resize" title="How to Resize an Image?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Enter a <strong>target size</strong> in pixels, or pick a scale like 50%.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
+    <ToolAbout title="About the image resizer" paras={["Some jobs need exact numbers, not a maximum. This tool takes a precise width and height in pixels and resizes your image to match, with an aspect lock that keeps the proportions honest when you only want to change one side. Percent scale pills are there for the quick jobs: half size, quarter size, or a small trim to fit a fixed slot.", "Exact dimensions matter more often than people expect. Marketplaces demand square product photos, profile pictures are cropped to fixed circles, ad networks accept only a handful of banner sizes, and app stores reject icons that are off by a single pixel. Type the numbers the platform asks for, pick your output format, and the file you download is ready to upload as it is.", "If a platform rejects your upload, the dimensions are the first thing to check. Many systems validate the exact pixel size before they look at anything else, and a file that is even a few pixels over gets refused with no explanation. Resize to the stated numbers, keep the aspect lock on unless the slot is a fixed shape, and the same file usually goes through on the next attempt."]} />
 
   </div>
 </Layout>

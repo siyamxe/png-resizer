@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
+import ToolAbout from '../../components/ToolAbout.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
@@ -20,6 +21,7 @@ import Compressor from '../../components/Compressor.astro';
 
     <HowTo variant="compress" title="How to Compress a JPG?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Move the <strong>quality</strong> slider and watch each file size update live.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
+    <ToolAbout title="About JPG compression" paras={["JPG is the universal photo format, and also the easiest to make smaller. Camera and phone JPEGs are usually saved at very high quality settings meant for editing, not for sharing, so re encoding them at quality 80 typically cuts the file by 40 to 70 percent while looking identical on any screen. That is the whole job of this page: same dimensions, same picture, a fraction of the weight.", "Use the live size readout to aim at a target. Quality 80 is the sweet spot for websites and sharing, 60 to 70 gets stubborn files under strict upload limits, and 92 and above keeps maximum detail for print or further editing. The before and after preview lets your own eyes confirm nothing important was lost before you commit to the download.", "One rule protects you from the only real JPG trap: never compress the same file over and over. Every lossy save discards a little more data, and the damage stacks up across generations until text softens and skies turn blotchy. Always start from the original photo, compress once to the size you need, and keep that master untouched for the next job."]} />
 
   </div>
 </Layout>

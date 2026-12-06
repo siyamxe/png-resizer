@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Server Error" description="Something went wrong on our side. Head back to the compressor.">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+    <div class="inline-grid place-items-center w-16 h-16 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 mb-6">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M16 21h3a2 2 0 0 0 2-2v-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
+    </div>
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4">500, Something went wrong</h1>
+    <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-10">
+      That was our side, not yours. The tool itself runs in your browser, so it should be working again right away.
+    </p>
+    <a class="inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors" href="/">
+      Open the compressor
+    </a>
+  </div>
+</Layout>

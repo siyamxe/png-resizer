@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import HowTo from '../../components/HowTo.astro';
 import Benefits from '../../components/Benefits.astro';
+import ToolAbout from '../../components/ToolAbout.astro';
 import Compressor from '../../components/Compressor.astro';
 ---
 
@@ -20,6 +21,7 @@ import Compressor from '../../components/Compressor.astro';
 
     <HowTo variant="compress" title="How to Compress a WebP?" steps={["Click the <strong>&quot;Select files&quot;</strong> button or drop your images into the box.", "Move the <strong>quality</strong> slider and watch each file size update live.", "Click <strong>Download</strong> on a file, or download all of them as a ZIP."]} />
     <Benefits />
+    <ToolAbout title="About WebP compression" paras={["WebP is the format Google built to replace JPG and PNG on the web, and it earns its place: at the same visual quality a WebP file is roughly 25 to 35 percent smaller than a JPEG, and it supports transparency like a PNG, so one format can cover photos and graphics alike. Every current browser displays it, which makes it the best default output for anything headed to a website.", "This page converts and compresses in one pass. Feed it JPG or PNG files and it returns WebP at the quality you choose, with the live file size showing exactly what you saved. Quality 80 keeps photos looking untouched, and graphics keep their transparent backgrounds. For site owners the payoff is direct: lighter pages, faster loads and better scores on the speed tests search engines watch.", "Switching a whole site to WebP is one of the cheapest speed wins available, and this page is built for exactly that migration. Drop an entire folder of images in at once, keep the quality at 80, and download the converted set as one ZIP. The pages get lighter, the images look the same, and nothing about the workflow changes for the people uploading them."]} />
 
   </div>
 </Layout>
