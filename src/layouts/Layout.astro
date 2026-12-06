@@ -74,7 +74,7 @@ const GA_ID = ''; // Google Analytics measurement ID, set when the property is c
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -86,8 +86,24 @@ const GA_ID = ''; // Google Analytics measurement ID, set when the property is c
     )}
     <slot name="head" />
     <link rel="stylesheet" href="/bg.css" />
-  </head>
-  <body class="min-h-screen flex flex-col overflow-x-clip bg-gray-50 font-sans text-gray-900 antialiased selection:bg-gray-900 selection:text-white dark:bg-gray-950 dark:text-gray-100">
+  
+    <style>
+      h1 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.05; }
+      h2 { font-weight: 300; letter-spacing: -0.025em; }
+      html:not(.dark) .border-gray-100 { border-color: #e3e8ee; }
+      .stripe-mesh {
+        background:
+          radial-gradient(640px 320px at 12% -40px, rgba(67, 230, 245, 0.55), rgba(67, 230, 245, 0) 62%),
+          radial-gradient(760px 340px at 52% -60px, rgba(43, 169, 230, 0.42), rgba(43, 169, 230, 0) 62%),
+          radial-gradient(560px 300px at 86% -30px, rgba(185, 185, 249, 0.5), rgba(185, 185, 249, 0) 62%),
+          radial-gradient(460px 240px at 33% -20px, rgba(245, 233, 212, 0.65), rgba(245, 233, 212, 0) 62%);
+        -webkit-mask-image: linear-gradient(to bottom, black 52%, transparent 98%);
+        mask-image: linear-gradient(to bottom, black 52%, transparent 98%);
+      }
+    </style>
+</head>
+  <body class="relative min-h-screen flex flex-col overflow-x-clip bg-white font-sans text-[#0d253d] antialiased selection:bg-gray-900 selection:text-white dark:bg-gray-950 dark:text-gray-100">
+    <div class="stripe-mesh pointer-events-none absolute inset-x-0 top-0 h-[540px] dark:opacity-[0.14]" aria-hidden="true"></div>
     <Header />
     <main class="flex-1">
       <slot />
