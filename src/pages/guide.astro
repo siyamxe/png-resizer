@@ -3,16 +3,16 @@ import Layout from '../layouts/Layout.astro';
 
 const steps = [
   { n: '01', t: 'Drop your images', p: 'Drag files in, browse, or paste from your clipboard. Batches are fine, twenty photos compress as fast as one.' },
-  { n: '02', t: 'Tune it live', p: 'Move the quality slider, switch format, or set a max size, every image re-compresses instantly. Watch the sizes before you commit.' },
+  { n: '02', t: 'Tune it live', p: 'Move the quality slider, switch format, or set a max size, every image compresses again instantly. Watch the sizes before you commit.' },
   { n: '03', t: 'Compare, then save', p: 'Open the before/after slider on any image to check quality with your own eyes, then download one by one or all as a ZIP.' },
 ];
 const recs = [
-  { t: 'Website hero', p: 'WebP · Quality 75-80 · Max 1920 px. Heroes are the largest image on most pages, this keeps the impact, drops the weight.' },
+  { t: 'Website hero', p: 'WebP · Quality 75 to 80 · Max 1920 px. Heroes are the largest image on most pages, this keeps the impact, drops the weight.' },
   { t: 'Blog images', p: 'WebP or JPG · Quality 80 · Max 1280 px. Article images are viewed small; 1280 px is plenty.' },
-  { t: 'Form uploads (100-200 KB)', p: 'JPG · Quality 60-70 · Max 1280 px. Resize first, then lower quality until the live size sits under the limit.' },
-  { t: 'Social posts', p: 'JPG · Quality 82-85 · Original size. Platforms re-compress anyway, start clean so their pass does less damage.' },
+  { t: 'Form uploads (100 to 200 KB)', p: 'JPG · Quality 60 to 70 · Max 1280 px. Resize first, then lower quality until the live size sits under the limit.' },
+  { t: 'Social posts', p: 'JPG · Quality 82 to 85 · Original size. Platforms compress it again anyway, start clean so their pass does less damage.' },
   { t: 'Product listings', p: 'WebP · Quality 80 · Max 1600 px. Buyers zoom, so keep detail, WebP holds it at a much smaller size.' },
-  { t: 'Print / editing', p: 'PNG or JPG · Quality 92-100 · Original size. Keep maximum data, compress a copy for sharing, never your only master.' },
+  { t: 'Print / editing', p: 'PNG or JPG · Quality 92 to 100 · Original size. Keep maximum data, compress a copy for sharing, never your only master.' },
 ];
 ---
 
@@ -51,7 +51,7 @@ const recs = [
 
     <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
       <h2 class="font-semibold text-xl mb-3" data-i18n="limitTitle">Hitting a size limit</h2>
-      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6" data-i18n="limitP">Portals, exam forms and job sites often cap uploads at 100-200 KB. Lower the quality slider and watch the output size update live. If that isn't enough, set Max width / height to 1280 px · resizing cuts size fastest.</p>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6" data-i18n="limitP">Portals, exam forms and job sites often cap uploads at 100 to 200 KB. Lower the quality slider and watch the output size update live. If that isn't enough, set Max width / height to 1280 px · resizing cuts size fastest.</p>
       <a class="inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors" href="/" data-i18n="guideCta">Open the compressor</a>
     </div>
   </div>
