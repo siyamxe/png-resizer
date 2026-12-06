@@ -17,14 +17,22 @@ import Layout from '../layouts/Layout.astro';
 
     <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8">
       <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6" data-i18n="contactP">Found a file this tool handles badly, or a setting your workflow needs? Mention the file type, its original size, and what you were trying to achieve, for example, “under 200 KB for a form upload”, so the fix can be tested against the same case.</p>
-      <a
-        class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors"
-        href="https://github.com/siyamxe/png-resizer/issues"
-        target="_blank"
-        rel="noopener"
-      >
-        Open an issue on GitHub
-      </a>
+      <div class="flex flex-wrap gap-3">
+        <a
+          class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors"
+          href="mailto:hello@resizepngonline.com"
+        >
+          Email hello@resizepngonline.com
+        </a>
+        <a
+          class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+          href="https://github.com/siyamxe/png-resizer/issues"
+          target="_blank"
+          rel="noopener"
+        >
+          Open an issue on GitHub
+        </a>
+      </div>
       <p class="text-sm text-gray-400 leading-relaxed mt-6">
         Please don't attach images you wouldn't want on a server, the whole point of the
         tool is that your files stay on your device. Describe the file instead: type,
