@@ -1,6 +1,6 @@
 {
-  "name": "PNG Resizer",
-  "short_name": "PNG Resizer",
+  "name": "Resize PNG",
+  "short_name": "Resize PNG",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

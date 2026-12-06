@@ -19,7 +19,7 @@ const {
   ogImage,
 } = Astro.props;
 
-const brand = 'PNG Resizer';
+const brand = 'Resize PNG';
 const pageTitle = title.includes(brand) ? title : `${title} | ${brand}`;
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).toString();
 const ogImageURL = ogImage ?? new URL('/og.png', Astro.site).toString();
@@ -85,7 +85,6 @@ const GA_ID = ''; // Google Analytics measurement ID, set when the property is c
       </>
     )}
     <slot name="head" />
-    <link rel="stylesheet" href="/bg.css" />
   
     <style>
       h1 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.05; }
