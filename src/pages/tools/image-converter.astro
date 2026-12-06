@@ -6,7 +6,9 @@ import Faq from '../../components/Faq.astro';
 import ImageConverter from '../../components/ImageConverter.astro';
 ---
 
-<Layout title="Image Converter, Convert JPG, PNG & WebP Free" description="Convert images between JPG, PNG and WebP free, right in your browser: no uploads, no sign-up. Control quality, keep transparency where the format supports it.">
+<Layout title="Image Converter, Convert JPG, PNG & WebP Free" description="Convert images between JPG, PNG and WebP free, right in your browser: no uploads, no sign up. Control quality, keep transparency where the format supports it.">
+
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Converter \u00b7 PNG Resizer", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert images between JPG, PNG and WebP free, right in your browser, no uploads."})} />
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
 
     <!-- Header -->

@@ -5,7 +5,9 @@ import Benefits from '../../components/Benefits.astro';
 import ImageResizer from '../../components/ImageResizer.astro';
 ---
 
-<Layout title="Image Resizer, Resize Images Online Free" description="Resize images online free: set exact pixel dimensions or scale by percentage, JPG, PNG and WebP, transparency preserved for PNG. No uploads, no sign-up, everything runs in your browser.">
+<Layout title="Image Resizer, Resize Images Online Free" description="Resize images online free: set exact pixel dimensions or scale by percentage, JPG, PNG and WebP, transparency preserved for PNG. No uploads, no sign up, everything runs in your browser.">
+
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Resizer \u00b7 PNG Resizer", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Resize images online free: set exact pixel dimensions or scale by percentage, JPG, PNG and WebP."})} />
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
 
     <!-- Header -->

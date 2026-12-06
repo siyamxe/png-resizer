@@ -295,7 +295,7 @@ const formatButtons = [
         item.outName = item.name;
         item.outType = item.type;
         item.keptOriginal = true;
-        item.note = item.type === "image/gif" ? "GIF kept as-is" : "SVG kept as-is";
+        item.note = item.type === "image/gif" ? "GIF kept as is" : "SVG kept as is";
         item.status = "done";
         loadImage(item.origURL).then(function (img) {
           item.width = img.naturalWidth; item.height = img.naturalHeight;

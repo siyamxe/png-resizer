@@ -9,9 +9,19 @@ interface Props {
   sub?: string;
 }
 const { items, sub } = Astro.props;
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((it) => ({
+    '@type': 'Question',
+    name: it.q,
+    acceptedAnswer: { '@type': 'Answer', text: it.a.replace(/<[^>]+>/g, '') },
+  })),
+};
 ---
 
 <section class="mt-24 max-w-3xl mx-auto">
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
   <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-center">Frequently Asked Questions</h2>
   {sub && <p class="text-center text-gray-500 dark:text-gray-400 mt-3">{sub}</p>}
   <div class="divide-y divide-gray-200 dark:divide-gray-800 mt-10">
